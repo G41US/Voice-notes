@@ -24,7 +24,7 @@
   .group{background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:22px}
   .label{font-size:13px;text-transform:uppercase;color:var(--sub);margin:0 0 7px 16px;letter-spacing:.3px}
   .row{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:52px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
-  .row+.row{border-top:.5px solid var(--sep)}
+  .row+.row,.field+.row{border-top:.5px solid var(--sep)}
   .row .ic{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;flex:none}
   .row .ic svg{width:18px;height:18px}
   .row .t{flex:1;min-width:0}
@@ -96,9 +96,10 @@
 
     <p class="label">WhatsApp</p>
     <div class="group">
-      <button class="row" id="shareWa">
-        <span class="ic" style="background:var(--wa)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg></span>
-        <span class="t">Share to WhatsApp<div class="s">Pick WhatsApp, then the chat</div></span>
+      <div class="field"><small>To (number with country code)</small><input type="text" id="waTo" inputmode="tel" autocomplete="off" placeholder="+234 801 234 5678" list="waRecent"><datalist id="waRecent"></datalist></div>
+      <button class="row" id="sendWa">
+        <span class="ic" style="background:var(--wa)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></span>
+        <span class="t">Send as voice note<div class="s">Arrives as a real WhatsApp voice note</div></span>
         <span class="chev">›</span>
       </button>
       <button class="row" id="dlWa">
@@ -122,6 +123,22 @@
     </div>
     <p class="hint">Send any message to your bot first. Token and chat ID stay on this phone only.</p>
     <div class="status" id="setStatus"></div>
+
+    <p class="label">WhatsApp server</p>
+    <div class="group">
+      <div class="field"><small>Server URL</small><input type="text" id="waUrl" autocomplete="off" spellcheck="false" placeholder="https://1-2-3-4.sslip.io"></div>
+      <div class="field"><small>Server key</small><input type="password" id="waKey" autocomplete="off" spellcheck="false"></div>
+    </div>
+    <div class="group">
+      <button class="row btn-blue" id="waCheck"><span class="t">Check connection</span></button>
+    </div>
+    <p class="label">Link WhatsApp</p>
+    <div class="group">
+      <div class="field"><small>Your WhatsApp number (with country code)</small><input type="text" id="waMe" inputmode="tel" autocomplete="off" placeholder="+234…"></div>
+      <button class="row btn-blue" id="waLink"><span class="t">Get link code</span></button>
+    </div>
+    <p class="hint">WhatsApp → Settings → Linked devices → Link a device → Link with phone number instead → enter the code.</p>
+    <div class="status" id="waStatus"></div>
   </div>
 </div>
 
@@ -300,12 +317,53 @@
   $('dlTg').onclick = () => { if (!tgBlob) return; const s=stamp(); save(tgBlob, `audio_${s.ymd}_${s.hms}.ogg`); };
   const waName = () => { const s=stamp(); return `PTT-${s.ymd.replace(/-/g,'')}-WA${pad(Math.floor(Math.random()*90)+10)}${pad(Math.floor(Math.random()*90)+10)}.opus`; };
   $('dlWa').onclick = () => { if (waBlob) save(waBlob, waName()); };
-  $('shareWa').onclick = async () => {
-    if (!waBlob) return;
-    const f = new File([waBlob], waName(), {type:'audio/ogg'});
-    if (!(navigator.canShare && navigator.canShare({files:[f]}))) { status('Sharing not supported here — saved the file instead.', 'err'); save(waBlob, f.name); return; }
-    try { await navigator.share({files:[f]}); status('Shared ✓', 'ok'); }
-    catch (e) { if (e.name !== 'AbortError') status('Share failed: ' + e.message, 'err'); }
+  // ---------- WhatsApp server ----------
+  ['waUrl','waKey','waMe','waTo'].forEach(id => { $(id).value = store.get('vn_'+id); $(id).oninput = e => store.set('vn_'+id, e.target.value.trim()); });
+  const recent = () => { try { return JSON.parse(store.get('vn_waRecent') || '[]'); } catch { return []; } };
+  const fillRecent = () => { $('waRecent').innerHTML = recent().map(n => `<option value="${n.replace(/[^\d+ ]/g,'')}">`).join(''); };
+  fillRecent();
+  const wa = async (path, body) => {
+    const url = $('waUrl').value.trim().replace(/\/+$/,''), key = $('waKey').value.trim();
+    if (!url || !key) throw new Error('Add the WhatsApp server URL and key in Settings.');
+    const r = await fetch(url + path, body ? {method:'POST', headers:{'content-type':'application/json','x-api-key':key}, body:JSON.stringify(body)} : {headers:{'x-api-key':key}});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || `Server error ${r.status}`);
+    return j;
+  };
+  const waSt = (m, c='') => { $('waStatus').textContent = m; $('waStatus').className = 'status ' + c; };
+  const STATES = {connected:'Linked ✓', unlinked:'Not linked yet', reconnecting:'Reconnecting…', starting:'Starting…', logged_out:'Logged out — link again'};
+  $('waCheck').onclick = async () => {
+    waSt('Checking…');
+    try { const j = await wa('/status'); waSt((STATES[j.state] || j.state) + (j.me ? ` (+${j.me})` : ''), j.state === 'connected' ? 'ok' : ''); }
+    catch (e) { waSt(e.message, 'err'); }
+  };
+  $('waLink').onclick = async () => {
+    waSt('Getting code…');
+    try { const j = await wa('/link', {phone: $('waMe').value}); waSt(`Code: ${j.code.slice(0,4)}-${j.code.slice(4)}`, 'ok'); }
+    catch (e) { waSt(e.message, 'err'); }
+  };
+  // 64 loudness bars (0–100) for the voice-note waveform
+  function waveform(x) {
+    const n = 64, step = Math.floor(x.length / n) || 1, out = [];
+    for (let i = 0; i < n; i++) { let s = 0; for (let j = i*step; j < Math.min((i+1)*step, x.length); j++) s += x[j]*x[j]; out.push(Math.sqrt(s/step)); }
+    const max = Math.max(...out) || 1;
+    return out.map(v => Math.round(v / max * 100));
+  }
+  $('sendWa').onclick = async () => {
+    if (!waBlob || busy) return;
+    const to = $('waTo').value.trim();
+    if (!to) { status('Enter the WhatsApp number to send to.', 'err'); return; }
+    busy = true; status('Sending to WhatsApp…');
+    try {
+      const b = new Uint8Array(await waBlob.arrayBuffer());
+      let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000));
+      await wa('/send', {to, audio: btoa(bin), seconds: pcm.length/48000, waveform: waveform(pcm)});
+      store.set('vn_waRecent', JSON.stringify([to, ...recent().filter(n => n !== to)].slice(0, 8))); fillRecent();
+      status('Sent ✓ as a WhatsApp voice note', 'ok');
+    } catch (e) {
+      status('WhatsApp: ' + e.message, 'err');
+      if (/Settings|not linked/i.test(e.message)) $('sheet').classList.add('open');
+    } finally { busy = false; }
   };
 
   $('sendTg').onclick = async () => {
