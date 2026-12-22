@@ -278,7 +278,8 @@ function bouquet() {
 const canvas = $("scene");
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" }); } catch { plain(); }
-canvas.addEventListener("webglcontextlost", plain);
+// Phones drop 3D when she switches apps, so start again; only give up if it dies straight away.
+canvas.addEventListener("webglcontextlost", () => (performance.now() < 8000 ? plain() : location.reload()));
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, 0.5, 40);
 const sky = new THREE.HemisphereLight(0xffe3e6, 0x6b1534, 1.3); scene.add(sky);
 const key = new THREE.DirectionalLight(0xfff1e2, 2.6); key.position.set(-3.2, 5.5, 7); scene.add(key);
