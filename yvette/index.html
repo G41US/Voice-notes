@@ -5,69 +5,56 @@
 <title>Open when, for Yvette</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=La+Belle+Aurore&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <style>
-:root{color-scheme:dark;--wine:#3a081c;--blush:#f7d6d4;--fold:#eebfbf;--deep:#dca3a6;--red:#c4162f;--paper:#fffaf4;--ink:#3a081c}
+:root{--c1:#7a1c33;--c2:#430a1e;--c3:#260410;--title:#fffaf4;--soft:#f7d6d4}
+:root[data-mood=morning]{--c1:#ffe3c9;--c2:#f3aa9f;--c3:#c9647a;--title:#4a0b22;--soft:#4a0b22}
+:root[data-mood=day]{--c1:#fff0ea;--c2:#f2b3bb;--c3:#d6738c;--title:#4a0b22;--soft:#4a0b22}
+:root[data-mood=night]{--c1:#43174f;--c2:#1d0b33;--c3:#0a0518;--title:#fff6ef;--soft:#e6d3ee}
+:root[data-reading]{--soft:#f7d6d4}
+:root{color-scheme:dark;--wine:#2c0515;--blush:#f7d6d4;--red:#c4162f;--paper:#fffaf4}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--wine);color:var(--blush);font:18px/1.5 Newsreader,Georgia,serif;overflow-x:clip}
-button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid #fff;outline-offset:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-main{max-width:860px;margin:auto;padding:clamp(28px,7vw,64px) 16px 56px}
-h1{font:400 clamp(44px,12vw,76px)/1 Gloock,Georgia,serif;margin:0;color:var(--paper)}
-header p{margin:14px 0 30px;max-width:30em}
-#all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(min-width:680px){#all{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
-.env{position:relative;display:block;aspect-ratio:1/.92;background:var(--blush);color:var(--ink);border-radius:6px;overflow:hidden;transition:transform .2s}
-.env:hover{transform:translateY(-4px)}
-.env::before{content:"";position:absolute;inset:0 0 48%;background:var(--deep);clip-path:polygon(0 0,100% 0,50% 100%)}
-.env::after{content:"";position:absolute;inset:0 0 50%;background:var(--fold);clip-path:polygon(0 0,100% 0,50% 100%)}
-.seal{position:absolute;z-index:1;left:50%;top:50%;width:42px;height:42px;margin:-25px 0 0 -21px;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:var(--red);box-shadow:inset 0 0 0 5px #a50f25,inset 0 0 0 6px #dd4457;color:#ffe3e0;font:22px/42px Gloock,Georgia,serif;text-align:center}
-.env b{position:absolute;left:10px;right:10px;bottom:0;height:37%;display:grid;place-items:center;text-align:center;font-weight:500;font-size:17px;line-height:1.15;text-wrap:balance}
-.env.seen .seal{background:none;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
-.env.wide{grid-column:1/-1;aspect-ratio:auto;height:170px}
-.wide b{font-size:22px}
-@media(min-width:680px){.env.wide{grid-column:span 2}}
-footer{margin-top:34px;font-style:italic}
-</style>
-<main>
-<header><h1>Yvette</h1><p>Ten envelopes, all yours. Open each one when you need it. Or all of them tonight, I know you.</p></header>
-<div id="all"></div>
-<footer>Always, Marvelous</footer>
-</main>
-<style>
-dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--wine);color:var(--ink);overflow:hidden auto}
-dialog::backdrop{background:var(--wine)}
-.stage{min-height:100%;display:grid;grid-template-rows:1fr auto;justify-items:center;padding:20px 16px 28px;gap:22px}
-.open{position:relative;width:min(100%,430px);align-self:center;padding:0 14px;overflow:hidden;border-radius:0 0 8px 8px}
-.back{position:absolute;inset:auto 0 0;height:190px;background:var(--deep)}
-.back::before{content:"";position:absolute;inset:auto 0 100%;height:100px;background:var(--fold);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.letter{position:relative;background:var(--paper);border-radius:4px 4px 0 0;padding:34px 26px 170px;animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) both}
-.letter h2{margin:0 0 18px;font:400 italic 18px/1.3 Newsreader,Georgia,serif;color:#96525f}
-.letter p{margin:0;font:400 clamp(27px,7.6vw,34px)/1.22 Gloock,Georgia,serif;text-wrap:pretty}
-.letter p+p{margin-top:16px}
-.letter i{display:block;margin-top:24px;font-size:19px}
-#song:not(:empty){margin-top:22px}
-#song a{display:block;margin-top:8px;min-height:44px;line-height:44px;border-radius:22px;background:var(--ink);color:var(--paper);text-align:center;text-decoration:none}
-.pocket{position:absolute;inset:auto 0 0;height:150px;background:var(--blush);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%)}
-.pocket::after{content:"";position:absolute;inset:0;background:var(--fold);clip-path:polygon(0 100%,50% 40%,100% 100%)}
-@keyframes rise{from{transform:translateY(75%)}}
-#shut{min-height:50px;padding:0 34px;border-radius:25px;background:var(--red);color:#fff;font-size:18px;text-align:center;line-height:50px}
-#flowers{width:min(100%,560px,calc((100svh - 170px)*.88));align-self:center;text-align:center;color:var(--paper)}
-#flowers canvas{display:block;width:calc(100% + 32px);margin:0 -16px;max-width:none}
-#flowers p{margin:0;font:400 30px/1.2 Gloock,Georgia,serif}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse 95% 62% at 50% 52%,var(--c1),var(--c2) 58%,var(--c3));color:var(--soft);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font:18px/1.45 Newsreader,Georgia,serif;overflow:hidden;overscroll-behavior:none}
+#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity 1.2s}
+#scene.on{opacity:1}#scene.drag{cursor:grabbing}
+header{position:fixed;inset:0 0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 0;text-align:center;pointer-events:none;transition:opacity .5s}
+h1{margin:0;font:400 clamp(38px,min(11vw,8svh),64px)/1 Gloock,Georgia,serif;color:var(--title)}
+header p{margin:6px 0 0;font-style:italic}
+#hint{position:fixed;inset:auto 0 max(14px,env(safe-area-inset-bottom));margin:0;text-align:center;font-style:italic;pointer-events:none;transition:opacity .5s}
+.reading header,.reading #hint,.sealed header{opacity:0}
+.sealed #hint{color:#f7d6d4;font-size:20px;bottom:9svh}
+#unseal{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);font:inherit;min-height:50px;padding:0 28px;border:0;border-radius:25px;background:var(--red);color:#fff}
+#unseal:not(:focus-visible){clip-path:inset(50%);pointer-events:none}
+#all{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#bar{position:fixed;inset:auto 0 max(22px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:12px;padding:0 16px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#bar.on{opacity:1;visibility:visible}
+#bar p{margin:0;font:400 28px/1.2 Gloock,Georgia,serif;color:var(--title);text-align:center}
+#bar a,#bar button{font:inherit;min-height:50px;line-height:50px;padding:0 32px;border:0;border-radius:25px;background:var(--red);color:#fff;text-decoration:none;cursor:pointer}
+#bar a{background:var(--paper);color:#3a081c}
+#bar div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
 [hidden]{display:none!important}
+@media (max-height:480px){#hint,header p{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<dialog id="box" aria-labelledby="when"><div class="stage">
-<div class="open" id="open"><div class="back"></div><div class="letter" id="letter"><h2 id="when"></h2><div id="words"></div><div id="song"></div><i>Marvelous</i></div><div class="pocket"></div></div>
-<div id="flowers" hidden><div id="vase"></div><p>For you, my princess.</p></div>
-<button id="shut" type="button">Close</button>
-</div></dialog>
-<script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body class="sealed">
+<canvas id="scene" aria-hidden="true"></canvas>
+<header><h1>Yvette</h1><p id="hello"></p></header>
+<p id="hint">Press and hold the seal</p>
+<button id="unseal" type="button">Break the seal</button>
+<div id="all" hidden role="group" aria-label="Your envelopes"></div>
+<div id="bar"><p id="cap" hidden>For you, my princess.</p><div><a id="song" href="https://open.spotify.com/track/1vR0FAmbln2Qjpyg0TvG2J" target="_blank" rel="noopener" hidden>Play it on Spotify</a><button id="shut" type="button">Close</button></div></div>
+<div id="read" role="status" style="position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script type="module">
+// If 3D can't run on this phone, she still gets every letter on the simple page.
+const plain = () => location.replace("simple.html");
+let THREE;
+try { THREE = await import("three"); } catch { plain(); }
+
 const NOTES = [
   ["you miss me", "I love the way you talk.", "So don’t just miss me. Call me."],
   ["you’re being independent", "I love the way you act like you’re so independent.", "At the end of the day, you’re still my princess."],
@@ -80,34 +67,11 @@ const NOTES = [
   ["you want flowers"],
   ["you want to hear our song", "You said this song makes you think of me.", "So press play."],
 ];
+
 const $ = (id) => document.getElementById(id);
-let seen = [];
-try { seen = JSON.parse(localStorage.getItem("opened")) || []; } catch {}
-const mark = (i) => {
-  if (!seen.includes(i)) seen.push(i);
-  try { localStorage.setItem("opened", JSON.stringify(seen)); } catch {}
-  $("all").children[i].classList.add("seen");
-};
-$("all").innerHTML = NOTES.map(([when], i) => `<button type="button" class="env${seen.includes(i) ? " seen" : ""}${i > 7 ? " wide" : ""}" data-i="${i}"><span class="seal" aria-hidden="true">Y</span><b>Open when ${when}</b></button>`).join("");
-$("all").addEventListener("click", (e) => {
-  const env = e.target.closest(".env");
-  if (!env) return;
-  const i = +env.dataset.i, [when, ...lines] = NOTES[i], flowers = i === 8;
-  $("when").textContent = `Open when ${when}`;
-  $("words").innerHTML = lines.map((l) => `<p>${l}</p>`).join("");
-  $("song").innerHTML = i === 9 ? `<a href="https://open.spotify.com/track/1vR0FAmbln2Qjpyg0TvG2J" target="_blank" rel="noopener">Play it on Spotify</a>` : "";
-  $("open").hidden = flowers; $("flowers").hidden = !flowers;
-  $("box").showModal(); $("box").scrollTop = 0; mark(i);
-  if (flowers) bloom();
-});
-$("shut").addEventListener("click", () => $("box").close());
-$("box").addEventListener("close", () => cancelAnimationFrame(playing));
-let playing = 0;
-</script>
-<script>
-// ---------- the bouquet: tulips or lilies, different every time ----------
-const W = 1080, H = 1920, ART = 1188, COLS = 216, ROWS = 132;
+const FLOWER = 8, SONG = 9;
 const TAU = Math.PI * 2, { sin, cos, exp, sqrt, abs, max, min, PI, pow } = Math;
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const PETALS = [
   ["pink", [204, 26, 98], [255, 182, 208]], ["purple", [84, 34, 150], [206, 164, 255]],
   ["white", [206, 190, 150], [255, 252, 244]], ["yellow", [214, 92, 8], [255, 208, 48]],
@@ -124,6 +88,7 @@ function pick() {
     S.petal = Math.floor(Math.random() * PETALS.length);
   } while (S.flower + S.petal === last);
 }
+
 // ---------- maths ----------
 let seed = 7;
 function random() {
@@ -153,34 +118,25 @@ function facing(axis, spin = 0) {
 const place = (at, f, k, x, y, z) => [0, 1, 2].map(
   (i) => at[i] + k * (x * f[0][i] + y * f[1][i] + z * f[2][i]));
 
-// ---------- every surface becomes points ----------
-const STRIDE = 40;
-let bytes, floats, small, count;
-function reset() {
-  bytes = new ArrayBuffer(STRIDE * 900000);
-  floats = new Float32Array(bytes); small = new Int8Array(bytes); count = 0;
-}
-function surface(ns, nu, born, grow, from, scatter, shape) {
-  const P = [], C = [];
-  for (let i = 0; i < ns; i++) for (let j = 0; j < nu; j++) {
-    const [pos, color] = shape(i / (ns - 1), (2 * j) / (nu - 1) - 1);
-    P.push(pos); C.push(color);
-  }
-  for (let i = 0; i < ns; i++) for (let j = 0; j < nu; j++) {
-    const n = i * nu + j, p = P[n];
-    const down = plus(P[min(ns - 1, i + 1) * nu + j], P[max(0, i - 1) * nu + j], -1);
-    const over = plus(P[i * nu + min(nu - 1, j + 1)], P[i * nu + max(0, j - 1)], -1);
-    const start = (from || p).map((v) => v + (scatter ? bell() * scatter : 0));
-    put(p, unit(cross(down, over)), C[n], start, typeof born === "function" ? born(i / (ns - 1)) : born, grow);
-  }
-}
-function put(p, n, c, start, born, grow) {
-  const f = (count * STRIDE) / 4, b = count * STRIDE + 32;
-  floats.set(p, f); floats.set(start, f + 3); floats[f + 6] = born; floats[f + 7] = grow;
-  for (let i = 0; i < 3; i++) { small[b + i] = n[i] * 127; small[b + 4 + i] = min(255, max(0, c[i])); }
-  count++;
-}
 
+// ---------- every surface becomes part of one mesh ----------
+let mesh;
+function reset() { mesh = { pos: [], col: [], org: [], born: [], idx: [] }; }
+const FINE = 0.36, paint = new THREE.Color();
+function surface(ns, nu, born, grow, from, scatter, shape) {
+  ns = max(5, Math.round(ns * FINE)); nu = max(7, Math.round(nu * FINE));
+  const base = mesh.pos.length / 3;
+  for (let i = 0; i < ns; i++) for (let j = 0; j < nu; j++) {
+    const s = i / (ns - 1), [p, c] = shape(s, (2 * j) / (nu - 1) - 1);
+    paint.setRGB(clamp(c[0] / 255), clamp(c[1] / 255), clamp(c[2] / 255), THREE.SRGBColorSpace);
+    mesh.pos.push(...p); mesh.col.push(paint.r, paint.g, paint.b); mesh.org.push(...(from || p));
+    mesh.born.push(typeof born === "function" ? born(s) : born, grow);
+    if (i && j) {
+      const d = base + i * nu + j, a = d - nu - 1;
+      mesh.idx.push(a, d - 1, a + 1, a + 1, d - 1, d);
+    }
+  }
+}
 // ---------- flowers ----------
 
 
@@ -316,178 +272,536 @@ function bouquet() {
   }
 }
 
-const LOOSE = 70;
-const loose = Array.from({ length: LOOSE }, () => Array.from({ length: 8 }, random));
-function falling(t) {                                    // loose petals, same path every loop
-  const [, deep, light] = PETALS[S.petal], color = mix(deep, light, 0.6), first = count;
-  for (const q of loose) {
-    const f = facing([sin(t * 1.3 + q[0] * 9), cos(t + q[1] * 9), q[2]], t + q[3] * 6);
-    const a = q[4] * TAU + 0.25 * t, r = 0.9 + 0.9 * q[5];
-    const at = [r * sin(a), 1.7 - ((q[6] * 3.6 + t * (0.22 + 0.2 * q[7])) % 3.6), r * cos(a)];
-    for (let i = 0; i < 12; i++) for (let j = 0; j < 8; j++) {
-      const s = i / 5.5 - 1, u = j / 3.5 - 1;
-      const p = place(at, f, 1, 0.045 * s, 0.024 * u * sqrt(1.05 - s * s), 0.012 * s * s);
-      put(p, f[2], color, p, -1, 1);
-    }
+
+
+// ---------- stage ----------
+const canvas = $("scene");
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" }); } catch { plain(); }
+canvas.addEventListener("webglcontextlost", plain);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, 0.5, 40);
+const sky = new THREE.HemisphereLight(0xffe3e6, 0x6b1534, 1.3); scene.add(sky);
+const key = new THREE.DirectionalLight(0xfff1e2, 2.6); key.position.set(-3.2, 5.5, 7); scene.add(key);
+const front = new THREE.DirectionalLight(0xffe9e4, 0.9); front.position.set(3, -3.5, 6); scene.add(front);
+const rim = new THREE.DirectionalLight(0xff5c86, 2.2); rim.position.set(4, 2, -5); scene.add(rim);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+key.castShadow = true; key.shadow.mapSize.set(1536, 1536); key.shadow.radius = 5; key.shadow.normalBias = 0.025; key.shadow.bias = -0.0006;
+Object.assign(key.shadow.camera, { left: -4.4, right: 4.4, top: 4.4, bottom: -4.4, near: 1, far: 18 });
+{
+  // a little photo studio, only ever seen as reflections in the wax and paper
+  const studio = new THREE.Scene(); studio.background = new THREE.Color(0x3a1420);
+  for (const [x, y, z, w, h, c] of [[-4, 4, 4, 3, 3, 14], [5, 1, 3, 1.2, 5, 7], [0, -5, 2, 6, 1, 2], [0, 3, -6, 6, 2, 4]]) {
+    const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c, c * 0.93, c * 0.88), side: THREE.DoubleSide }));
+    o.position.set(x, y, z); o.lookAt(0, 0, 0); studio.add(o);
   }
-  const part = new Uint8Array(bytes, first * STRIDE, (count - first) * STRIDE);
-  count = first;
-  return part;
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(studio, 0.03).texture; scene.environmentIntensity = 0.3; pm.dispose();
 }
 
-// ---------- drawing: points, then one colour per cell, then letters ----------
-const POINTS_VS = `#version 300 es
-precision highp float;
-layout(location=0) in vec3 P; layout(location=1) in vec3 O; layout(location=2) in vec2 B;
-layout(location=3) in vec3 N; layout(location=4) in vec3 C;
-uniform float t, close; out vec3 col;
-void main(){
-  float e = 1. - pow(1. - clamp((t - B.x) / B.y, 0., 1.), 3.);
-  float yaw = -1. + .42 * t, pitch = .30 + .14 * close;
-  float c = cos(yaw), s = sin(yaw), d = cos(pitch), h = sin(pitch);
-  mat3 m = transpose(mat3(c, 0., s,  s*h, d, -c*h,  -s*d, h, c*d));
-  vec3 p = m * (mix(O, P, e) - vec3(0., .4 * close, 0.)), n = normalize(m * N + vec3(0., 0., 1e-5));
-  if (n.z < 0.) n = -n;
-  float depth = 5.2 - p.z, zoom = (1.62 + 1.25 * close) * 1080. / depth;
-  vec3 L = normalize(vec3(-.45, .75, .62));
-  float shine = pow(max(dot(n, normalize(L + vec3(0., 0., 1.))), 0.), 24.);
-  col = C * (.22 + .95 * max(dot(n, L), 0.) + .42 * n.z) + .10 * shine;
-  gl_PointSize = 1. + close;
-  gl_Position = t < B.x ? vec4(9., 9., 9., 1.)
-    : vec4(p.x * zoom / 540., p.y * zoom / 594., (depth - 2.) / 3. - 1., 1.);
-}`;
-const POINTS_FS = `#version 300 es
-precision highp float; in vec3 col; out vec4 o; void main(){ o = vec4(col, 1.); }`;
-const QUAD_VS = `#version 300 es
-void main(){ gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0., 1.); }`;
-const CELLS_FS = `#version 300 es
-precision highp float; uniform sampler2D img; uniform highp sampler2D deep; out vec4 o;
-void main(){
-  ivec2 base = ivec2(gl_FragCoord.xy) * 2, top = ivec2(431, 263); vec4 sum = vec4(0.);
-  for (int k = 0; k < 4; k++) {
-    ivec2 p = base + ivec2(k % 2, k / 2); vec4 c = texelFetch(img, p, 0);
-    float z = texelFetch(deep, p, 0).r, near = z;
-    for (int j = -1; j < 2; j++) for (int i = -1; i < 2; i++)
-      near = min(near, texelFetch(deep, clamp(p + ivec2(i, j), ivec2(0), top), 0).r);
-    sum += vec4(c.rgb * (1. - .62 * smoothstep(.05, .16, (z - near) * 6.)), 1.) * c.a;
+const draw = (w, h, fn) => {
+  const c = Object.assign(document.createElement("canvas"), { width: w, height: h });
+  fn(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+};
+const fibres = (g, w, h) => {
+  for (let i = 0; i < w * h / 160; i++) {
+    g.fillStyle = `rgba(${random() < 0.5 ? "120,40,50" : "255,255,255"},${0.03 + random() * 0.05})`;
+    g.fillRect(random() * w, random() * h, 1 + random() * 5, 1);
   }
-  o = vec4(sum.rgb / max(sum.a, 1.), step(2., sum.a));
-}`;
-const LETTERS_FS = `#version 300 es
-precision highp float; uniform sampler2D cells, font; out vec4 o;
-float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
-void main(){
-  vec2 px = floor(gl_FragCoord.xy); ivec2 cell = ivec2(px / vec2(5., 9.));
-  vec4 c = texelFetch(cells, cell, 0);
-  int letter = int(hash(vec2(cell)) * 32.);
-  float ink = texelFetch(font, ivec2(letter * 5, 0) + ivec2(px) - cell * ivec2(5, 9), 0).r;
-  vec2 g = vec2((px.x - 540.) / 430., (px.y - 668.) / 480.);
-  vec3 back = vec3(58., 8., 28.) / 255. + vec3(60., 14., 26.) / 255. * smoothstep(1., 0., length(g) * .8);
-  o = vec4(c.a > .5 ? pow(c.rgb, vec3(.8)) * (.72 + .8 * ink) : back, 1.);
-}`;
+};
 
-const glCanvas = Object.assign(document.createElement("canvas"), { width: W, height: ART });
-const gl = glCanvas.getContext("webgl2", { antialias: false, alpha: false });
-let G;
-function setup() {
-  const program = (vs, fs) => {
-    const p = gl.createProgram();
-    for (const [kind, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
-      const s = gl.createShader(kind);
-      gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
-    }
-    gl.linkProgram(p);
-    return p;
-  };
-  const texture = (format, w, h) => {
-    const t = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, format, w, h);
-    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
-    return t;
-  };
-  const target = (color, depth) => {
-    const f = gl.createFramebuffer();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, f);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, color, 0);
-    if (depth) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depth, 0);
-    return f;
-  };
-  const points = () => {
-    const vao = gl.createVertexArray(), buffer = gl.createBuffer();
-    gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    [[3, gl.FLOAT, false, 0], [3, gl.FLOAT, false, 12], [2, gl.FLOAT, false, 24],
-      [3, gl.BYTE, true, 32], [3, gl.UNSIGNED_BYTE, true, 36]].forEach(([n, type, norm, at], i) => {
-      gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, type, norm, STRIDE, at);
-    });
-    return { vao, buffer, n: 0 };
-  };
-  const big = document.createElement("canvas"), tiny = document.createElement("canvas");
-  big.width = 160 * 8; big.height = 72; tiny.width = 160; tiny.height = 9;
-  const b = big.getContext("2d"), s = tiny.getContext("2d");
-  b.fillStyle = "#fff"; b.font = "62px Menlo,Consolas,monospace"; b.textAlign = "center"; b.textBaseline = "middle";
-  [..."0123456789abcdefxyz=+*()[]{}<>/#"].forEach((c, i) => b.fillText(c, i * 40 + 20, 38));
-  s.imageSmoothingQuality = "high"; s.drawImage(big, 0, 0, 160, 9);
-  const img = texture(gl.RGBA8, COLS * 2, ROWS * 2), deep = texture(gl.DEPTH_COMPONENT24, COLS * 2, ROWS * 2);
-  const cells = texture(gl.RGBA8, COLS, ROWS), font = texture(gl.RGBA8, 160, 9);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-  gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, tiny);
-  G = { img, deep, cells, font, f1: target(img, deep), f2: target(cells), main: points(), loose: points(),
-    dots: program(POINTS_VS, POINTS_FS), join: program(QUAD_VS, CELLS_FS), type: program(QUAD_VS, LETTERS_FS),
-    blank: gl.createVertexArray() };
-}
-function load(mesh, data, use) {
-  gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, data, use);
-  mesh.n = data.byteLength / STRIDE;
-}
-function pass(program, frame, w, h, inputs) {
-  gl.bindFramebuffer(gl.FRAMEBUFFER, frame); gl.viewport(0, 0, w, h);
-  gl.useProgram(program);
-  Object.entries(inputs).forEach(([name, tex], i) => {
-    gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.uniform1i(gl.getUniformLocation(program, name), i);
-  });
-}
-function drawArt(t) {
-  load(G.loose, falling(t), gl.DYNAMIC_DRAW);
-  pass(G.dots, G.f1, COLS * 2, ROWS * 2, {});
-  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, null);
-  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null);
-  gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
-  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  gl.uniform1f(gl.getUniformLocation(G.dots, "t"), t);
-  gl.uniform1f(gl.getUniformLocation(G.dots, "close"), smooth(6.6, 8.6, t) * (1 - smooth(10.8, 12.8, t)));
-  for (const mesh of [G.main, G.loose]) { gl.bindVertexArray(mesh.vao); gl.drawArrays(gl.POINTS, 0, mesh.n); }
-  gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(G.blank);
-  pass(G.join, G.f2, COLS, ROWS, { img: G.img, deep: G.deep });
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
-  pass(G.type, null, W, ART, { cells: G.cells, font: G.font });
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
-}
-
-
-let made = false;
-function bloom() {
-  if (!gl) return;
-  if (!made) {
-    setup(); glCanvas.setAttribute("role", "img");
-    $("vase").append(glCanvas); made = true;
-  }
+// ---------- the bouquet ----------
+const time = { value: 0 };
+const petalSkin = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.62 });
+const petalShade = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide });
+petalSkin.onBeforeCompile = petalShade.onBeforeCompile = (s) => {
+  s.uniforms.uT = time;
+  s.vertexShader = s.vertexShader
+    .replace("#include <common>", "#include <common>\nattribute vec3 org; attribute vec2 born; uniform float uT; varying float vLate;")
+    .replace("#include <begin_vertex>", "vLate = born.x - uT; float grown = 1. - pow(1. - clamp((uT - born.x) / born.y, 0., 1.), 3.);\nvec3 transformed = mix(org, position, grown);");
+  s.fragmentShader = s.fragmentShader
+    .replace("#include <common>", "#include <common>\nvarying float vLate;")
+    .replace("#include <clipping_planes_fragment>", "if (vLate > 0.) discard;");
+};
+const vase = new THREE.Mesh(new THREE.BufferGeometry(), petalSkin);
+vase.position.y = 0.2; vase.frustumCulled = false; vase.visible = false; scene.add(vase);
+vase.castShadow = vase.receiveShadow = true; vase.customDepthMaterial = petalShade;
+let bloomAt = 0;
+function plant() {
   pick(); bouquet();
-  load(G.main, new Uint8Array(bytes, 0, count * STRIDE), gl.STATIC_DRAW);
-  glCanvas.setAttribute("aria-label", `A bouquet of ${PETALS[S.petal][0]} ${NAMES[S.flower]} blooming`);
-  drawArt(0);
-  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return drawArt(6);
-  const begin = performance.now();
-  let last = 0;
-  (function step(now) {
-    playing = requestAnimationFrame(step);
-    if (!now || now - last < 30) return;
-    last = now; drawArt(max(0, now - begin) / 1000);
-  })();
+  const g = new THREE.BufferGeometry(), set = (n, a, k) => g.setAttribute(n, new THREE.Float32BufferAttribute(a, k));
+  set("position", mesh.pos, 3); set("color", mesh.col, 3); set("org", mesh.org, 3); set("born", mesh.born, 2);
+  g.setIndex(mesh.idx); g.computeVertexNormals();
+  vase.geometry.dispose(); vase.geometry = g; mesh = null;
+  bloomAt = clock; time.value = 0;
+  loosePetals.material.color.setRGB(...PETALS[S.petal][2].map((v) => v / 255), THREE.SRGBColorSpace);
 }
-glCanvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); made = false; $("box").close(); });
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: draw(256, 256, (g) => {
+    const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    r.addColorStop(0, "rgba(255,120,150,.5)"); r.addColorStop(0.5, "rgba(210,50,95,.16)"); r.addColorStop(1, "rgba(150,20,60,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+  }), depthWrite: false, blending: THREE.AdditiveBlending }));
+glow.scale.setScalar(8); glow.position.set(0, 0.4, -3); scene.add(glow);
+
+const halo = glow.clone(); halo.material = glow.material.clone(); halo.material.opacity = 0.22;
+halo.scale.setScalar(4.6); halo.position.set(0, 0.75, 1.4); scene.add(halo);
+const dot = draw(64, 64, (g) => {
+  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, "#fff"); r.addColorStop(0.25, "rgba(255,255,255,.7)"); r.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+});
+const specks = (n, size, color, place) => {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(Array.from({ length: n }, place).flat(), 3));
+  const o = new THREE.Points(g, new THREE.PointsMaterial({ map: dot, size, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  scene.add(o); return o;
+};
+const dust = specks(90, 0.07, 0xffd2b0, () => [between(-3, 3), between(-3.4, 3.4), between(-2.5, 3)]);
+const far = () => { const z = between(-14, -9); return [between(-0.85, 0.85) * -z, between(-0.62, 0.8) * -z, z]; };
+const stars = [specks(260, 0.15, 0xffffff, far), specks(120, 0.27, 0xffe9d2, far)];
+const moon = new THREE.Sprite(new THREE.SpriteMaterial({ depthWrite: false, map: draw(256, 256, (g) => {
+  const r = g.createRadialGradient(128, 128, 40, 128, 128, 128);
+  r.addColorStop(0, "rgba(255,236,214,.55)"); r.addColorStop(1, "rgba(255,220,210,0)"); g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = "#fff1dc"; g.beginPath(); g.arc(128, 128, 46, 0, TAU); g.fill();
+  g.fillStyle = "rgba(214,180,170,.45)";
+  for (const [x, y, q] of [[112, 116, 11], [142, 138, 15], [136, 108, 6], [116, 146, 7]]) { g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); }
+}) }));
+moon.scale.setScalar(3.4); scene.add(moon);
+
+// ---------- the light follows her clock ----------
+const MOODS = {
+  morning: { hello: "Good morning, my princess.", key: 0xffe0b0, power: 2.7, sky: 0xfff0e2, ground: 0xe08a86, fill: 1.35, rim: 0xffb070, glow: 0.4, night: 0 },
+  day: { hello: "Hey, my princess.", key: 0xfff6ea, power: 2.7, sky: 0xffffff, ground: 0xe59aa8, fill: 1.4, rim: 0xffa0b4, glow: 0.35, night: 0 },
+  evening: { hello: "Good evening, my princess.", key: 0xffe4cc, power: 2.7, sky: 0xffe0dc, ground: 0x6b1534, fill: 1.25, rim: 0xff5c56, glow: 1, night: 0 },
+  night: { hello: "Goodnight, my princess.", key: 0xf3e4ff, power: 2.2, sky: 0xe6d8ff, ground: 0x3a1a5c, fill: 1.2, rim: 0x9a6bff, glow: 0.8, night: 1 },
+};
+function setMood() {
+  const h = new Date().getHours(), ask = location.hash.slice(1);
+  const name = MOODS[ask] ? ask : h >= 5 && h < 11 ? "morning" : h >= 11 && h < 17 ? "day" : h >= 17 && h < 21 ? "evening" : "night", m = MOODS[name];
+  document.documentElement.dataset.mood = name; $("hello").textContent = m.hello;
+  key.color.set(m.key); key.intensity = m.power; sky.color.set(m.sky); sky.groundColor.set(m.ground); sky.intensity = m.fill;
+  rim.color.set(m.rim); glow.material.opacity = m.glow; halo.material.opacity = 0.22 * m.glow;
+  for (const o of [...stars, moon]) o.visible = !!m.night;
+}
+setMood(); addEventListener("hashchange", setMood); document.addEventListener("visibilitychange", setMood);
+
+// ---------- loose petals drifting down ----------
+const LOOSE = 70, petalShape = new THREE.PlaneGeometry(0.17, 0.11, 5, 3);
+{
+  const p = petalShape.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i) / 0.085, y = p.getY(i);
+    p.setXYZ(i, p.getX(i), y * sqrt(1.04 - x * x), 0.035 * x * x + y * y * 4);
+  }
+  petalShape.computeVertexNormals();
+}
+const loosePetals = new THREE.InstancedMesh(petalShape, new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.6 }), LOOSE);
+loosePetals.frustumCulled = false; loosePetals.visible = false; scene.add(loosePetals);
+const drift = Array.from({ length: LOOSE }, () => Array.from({ length: 7 }, random)), dummy = new THREE.Object3D();
+const mouth = new THREE.Vector3(); let burst = 0;            // 1 = still packed inside the first envelope
+function fall(t) {
+  drift.forEach((q, i) => {
+    const a = q[0] * TAU + t * 0.06, r = 1.2 + 3.4 * q[1];
+    dummy.position.set(r * sin(a) + 0.2 * sin(t + q[2] * 9), 4.6 - ((q[3] * 9.2 + t * (0.22 + 0.25 * q[4])) % 9.2), r * cos(a) - 1);
+    if (burst) dummy.position.lerp(mouth, burst ** (1 + 2 * q[1]));
+    dummy.rotation.set(t * (0.4 + q[5]) + q[2] * 9, t * 0.5 + q[6] * 9, t * 0.3 * q[4]);
+    dummy.updateMatrix(); loosePetals.setMatrixAt(i, dummy.matrix);
+  });
+  loosePetals.instanceMatrix.needsUpdate = true;
+}
+
+// ---------- envelopes ----------
+await Promise.race([Promise.all([document.fonts.load("40px Gloock"), document.fonts.load("500 40px Newsreader"), document.fonts.load("italic 40px Newsreader"), document.fonts.load("40px 'La Belle Aurore'")]), new Promise((r) => setTimeout(r, 3500))]);
+const EW = 1.62, EH = 1.2, LW = 1.44, LH = 1.08;
+const w2 = EW / 2, h2 = EH / 2, TIP = -0.06, THICK = 0.007;
+const card = (path) => {                                    // a cut sheet with real thickness and soft edges
+  const g = new THREE.ExtrudeGeometry(path, { depth: THICK, bevelThickness: 0.0025, bevelSize: 0.003, bevelOffset: -0.003, bevelSegments: 2, curveSegments: 6 });
+  const p = g.attributes.position, uv = g.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / EW + 0.5, p.getY(i) / EH + 0.5);
+  return g;
+};
+const R = 0.035, sheet = (top) => {
+  const q = new THREE.Shape();
+  q.moveTo(-w2 + R, -h2); q.lineTo(w2 - R, -h2); q.quadraticCurveTo(w2, -h2, w2, -h2 + R); q.lineTo(w2, h2);
+  top(q); q.lineTo(-w2, h2); q.lineTo(-w2, -h2 + R); q.quadraticCurveTo(-w2, -h2, -w2 + R, -h2);
+  return card(q);
+};
+const grain = draw(512, 512, (g, w, h) => {
+  g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 9000; i++) {
+    g.strokeStyle = `rgba(${random() < 0.5 ? "0,0,0" : "255,255,255"},${0.05 + 0.13 * random()})`;
+    const x = random() * w, y = random() * h, a = random() * TAU, l = 3 + 9 * random();
+    g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l * cos(a), y + l * sin(a), x + l * cos(a + 0.6), y + l * sin(a + 0.6)); g.stroke();
+  }
+});
+grain.colorSpace = THREE.NoColorSpace;
+const paperSkin = (map) => new THREE.MeshStandardMaterial({ map, bumpMap: grain, bumpScale: 1.6, side: THREE.DoubleSide, roughness: 0.8 });
+const backShape = sheet(() => {}), pocketShape = sheet((q) => q.lineTo(0, TIP + 0.08));
+const flapPath = new THREE.Shape();
+flapPath.moveTo(-w2 + 0.01, h2); flapPath.lineTo(-0.07, TIP + 0.05); flapPath.quadraticCurveTo(0, TIP - 0.02, 0.07, TIP + 0.05); flapPath.lineTo(w2 - 0.01, h2);
+const flapShape = card(flapPath).translate(0, -h2, 0);
+const backSkin = paperSkin(draw(512, 380, (g, w, h) => {
+  g.fillStyle = "#a3324f"; g.fillRect(0, 0, w, h);
+  g.strokeStyle = "rgba(255,190,200,.35)"; g.lineWidth = 5;
+  for (let x = -h; x < w; x += 26) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + h, h); g.stroke(); }
+}));
+const outSkin = paperSkin(draw(512, 380, (g, w, h) => { g.fillStyle = "#f3cbca"; g.fillRect(0, 0, w, h); fibres(g, w, h);
+  g.fillStyle = "#3a081c"; g.font = "112px 'La Belle Aurore',cursive"; g.textAlign = "center"; g.fillText("Yvette", w / 2, h * 0.62);
+}));
+const flapSkin = paperSkin(draw(512, 380, (g, w, h) => {
+  const r = g.createLinearGradient(0, 0, 0, h * 0.6);
+  r.addColorStop(0, "#f3c6c6"); r.addColorStop(1, "#fbe0dd"); g.fillStyle = r; g.fillRect(0, 0, w, h); fibres(g, w, h);
+}));
+const pocketSkin = (text, first) => paperSkin(draw(810, 600, (g, w, h) => {
+  g.fillStyle = "#f9dcd9"; g.fillRect(0, 0, w, h);
+  g.fillStyle = "#f3cccb"; g.beginPath(); g.moveTo(0, h); g.lineTo(w / 2, h * 0.5); g.lineTo(w, h); g.fill();
+  g.filter = "blur(9px)"; g.strokeStyle = "rgba(120,20,45,.4)"; g.lineWidth = 16;      // shade under the flap
+  g.beginPath(); g.moveTo(0, 8); g.lineTo(w / 2, h * 0.565); g.lineTo(w, 8); g.stroke(); g.filter = "none";
+  fibres(g, w, h);
+  g.fillStyle = "#3a081c"; g.textAlign = "center";
+  if (first) { g.font = "118px Gloock,Georgia,serif"; g.fillText(text, w / 2, h * 0.9); return; }
+  g.font = "500 68px Newsreader,Georgia,serif";
+  g.fillText("Open when", w / 2, h * 0.795);
+  let size = 68;
+  do g.font = `500 ${size--}px Newsreader,Georgia,serif`; while (g.measureText(text).width > w - 60);
+  g.fillText(text, w / 2, h * 0.92);
+}));
+const waxShape = new THREE.ExtrudeGeometry(new THREE.Shape(Array.from({ length: 48 }, (_, i) => {
+  const a = (i / 48) * TAU, r = 0.142 + 0.007 * sin(3 * a + 1) + 0.005 * sin(7 * a);
+  return new THREE.Vector2(r * cos(a), r * sin(a));
+})), { depth: 0.012, bevelSize: 0.014, bevelThickness: 0.014, bevelSegments: 4 });
+const wax = new THREE.MeshPhysicalMaterial({ color: 0xb30f28, roughness: 0.36, clearcoat: 0.55, clearcoatRoughness: 0.22, envMapIntensity: 1.5 });
+const pressed = draw(256, 256, (g) => {
+  g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 256); g.filter = "blur(2.5px)";
+  g.lineWidth = 11; g.strokeStyle = "#222"; g.beginPath(); g.arc(128, 128, 108, 0, TAU); g.stroke();
+  g.lineWidth = 4; g.beginPath(); g.arc(128, 128, 92, 0, TAU); g.stroke();
+  g.font = "140px Gloock,Georgia,serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#000"; g.fillText("Y", 128, 136);
+});
+pressed.colorSpace = THREE.NoColorSpace;
+const stamp = new THREE.MeshPhysicalMaterial({ roughness: 0.4, clearcoat: 0.25, clearcoatRoughness: 0.4, envMapIntensity: 1.3, bumpMap: pressed, bumpScale: 7, map: draw(256, 256, (g) => {
+  g.fillStyle = "#b3102a"; g.fillRect(0, 0, 256, 256);
+  g.lineWidth = 9; g.strokeStyle = "#830a1d"; g.beginPath(); g.arc(128, 128, 108, 0, TAU); g.stroke();
+  g.font = "140px Gloock,Georgia,serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#7a081a"; g.fillText("Y", 128, 136);
+}) });
+const stampShape = new THREE.CircleGeometry(0.118, 40);
+
+const letterCanvas = Object.assign(document.createElement("canvas"), { width: 1152, height: 1728 });
+{ const g = letterCanvas.getContext("2d"); g.fillStyle = "#fffaf4"; g.fillRect(0, 0, 1152, 1728); }
+const letterMap = new THREE.CanvasTexture(letterCanvas);
+letterMap.colorSpace = THREE.SRGBColorSpace; letterMap.anisotropy = 8;
+const letterSkin = new THREE.MeshBasicMaterial({ map: letterMap, side: THREE.DoubleSide });
+const LINES = 16, pen = { value: 99 }, rows = { value: Array.from({ length: LINES }, () => new THREE.Vector4()) }, beats = { value: Array.from({ length: LINES }, () => new THREE.Vector2()) };
+letterSkin.onBeforeCompile = (s) => {
+  Object.assign(s.uniforms, { pen, rows, beats });
+  s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\nuniform float pen; uniform vec4 rows[${LINES}]; uniform vec2 beats[${LINES}];`)
+    .replace("#include <map_fragment>", `#include <map_fragment>
+    for (int i = 0; i < ${LINES}; i++) {
+      vec4 r = rows[i]; float y = 1. - vMapUv.y;
+      if (y < r.x || y > r.y) continue;
+      float at = (vMapUv.x - r.z + (y - r.x) * .25) / r.w;
+      if (at < -.12 || at > 1.12) continue;
+      float when = mix(beats[i].x, beats[i].y, clamp(at, 0., 1.));
+      diffuseColor.rgb = mix(vec3(1., .956, .902), diffuseColor.rgb, smoothstep(when, when + .07, pen));
+    }
+    float crease = (.5 - vMapUv.y) * 1728.;
+    diffuseColor.rgb *= 1. - .13 * exp(-crease * crease / 90.) * step(crease, 0.) - .05 * exp(-abs(crease) / 40.);`);
+};
+const half = (top) => {
+  const g = new THREE.PlaneGeometry(LW, LH), uv = g.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setY(i, uv.getY(i) / 2 + (top ? 0.5 : 0));
+  return top ? g : g.translate(0, -LH / 2, 0);
+};
+const topShape = half(true), footShape = half(false);
+
+let reach = 2.05;                                         // how far the ring sits from the bouquet
+let seen = [];
+try { seen = JSON.parse(localStorage.getItem("opened")) || []; } catch {}
+const ring = new THREE.Group(); ring.visible = false; scene.add(ring);
+function makeEnvelope(text, first) {
+  const env = new THREE.Group();
+  const add = (parent, g, m, z) => { const o = new THREE.Mesh(g, m); o.position.z = z; o.castShadow = o.receiveShadow = m !== letterSkin; parent.add(o); return o; };
+  add(env, backShape, backSkin, -0.004); add(env, backShape, outSkin, -0.006).rotation.y = PI;
+  const letter = new THREE.Group(); letter.position.z = 0.013; env.add(letter);
+  add(letter, topShape, letterSkin, 0);
+  const foot = new THREE.Group(); foot.position.set(0, -LH / 2, -0.003); foot.rotation.x = PI; letter.add(foot);
+  add(foot, footShape, letterSkin, 0);
+  add(env, pocketShape, pocketSkin(text, first), 0.02);
+  const flap = new THREE.Group(); flap.position.set(0, h2, 0.034); env.add(flap);
+  add(flap, flapShape, flapSkin, 0);
+  const seal = new THREE.Group(); seal.position.set(0, TIP - h2 + 0.03, 0.026); flap.add(seal);
+  if (!first) { add(seal, waxShape, wax, 0); add(seal, stampShape, stamp, 0.0275); }
+  return { env, letter, foot, flap, seal, add };
+}
+const envelopes = NOTES.map(([when], i) => {
+  const e = makeEnvelope(when), slot = new THREE.Group(), a = ((i % 5) + (i >= 5 ? 0.5 : 0)) * (TAU / 5);
+  slot.rotation.y = a; ring.add(slot); slot.add(e.env); e.env.position.set(0, i < 5 ? 2.02 : -1.6, reach);
+  e.env.traverse((o) => (o.userData.i = i));
+  if (seen.includes(i)) e.flap.rotation.x = -0.4;
+  return { ...e, slot, a, y: e.env.position.y };
+});
+
+// The first envelope: its seal is two halves that part as she holds it.
+const hero = makeEnvelope("Yvette", true);
+const crack = [[0.012, 0.16], [-0.014, 0.085], [0.02, 0.03], [-0.018, -0.025], [0.013, -0.09], [-0.008, -0.16]];
+const halves = [-1, 1].map((side) => {
+  const piece = (radius) => {
+    const edge = crack.map(([x, y]) => [x, y * (radius / 0.16)]), arc = Array.from({ length: 25 }, (_, i) => {
+      const a = -PI / 2 + side * PI * ((i + 0.5) / 25), q = radius * (1 + 0.05 * sin(3 * a + 1) + 0.03 * sin(7 * a)); return [q * cos(a), q * sin(a)]; });
+    return new THREE.Shape([...edge, ...arc].map(([x, y]) => new THREE.Vector2(x, y)));
+  };
+  const half = new THREE.Group(); hero.seal.add(half);
+  hero.add(half, new THREE.ExtrudeGeometry(piece(0.142), { depth: 0.012, bevelSize: 0.01, bevelOffset: -0.004, bevelThickness: 0.014, bevelSegments: 3 }), wax, 0);
+  const face = new THREE.ShapeGeometry(piece(0.116)), p = face.attributes.position, uv = face.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / 0.236 + 0.5, p.getY(i) / 0.236 + 0.5);
+  hero.add(half, face, stamp, 0.0275);
+  return half;
+});
+const heat = new THREE.Sprite(glow.material.clone()); heat.material.opacity = 0; heat.position.z = 0.05; heat.scale.setScalar(1.1); hero.seal.add(heat);
+scene.add(hero.env);
+
+// ---------- the letter ----------
+let writeFor = 0;
+function write([when, ...lines]) {
+  const g = letterCanvas.getContext("2d"), w = 1152, h = 1728, hand = "'La Belle Aurore',cursive", done = [];
+  let beat = 0;
+  const ink = (x, width, top, bottom, speed) => {              // remember where the pen goes, and when
+    done.push([top / h, bottom / h, x / w, width / w, beat, beat + width / speed]); beat += width / speed + 0.13;
+  };
+  g.fillStyle = "#fffaf4"; g.fillRect(0, 0, w, h); fibres(g, w, h);
+  const lay = (text, font, x, y, step, inked) => {
+    g.font = font;
+    let line = "";
+    const put = (last) => { g.fillText(line, x, y); if (inked) ink(x, g.measureText(line).width, y - step * 0.62, y + step * (last ? 0.72 : 0.42), 1050); y += step; };
+    for (const word of text.split(" ")) {
+      if (line && g.measureText(`${line} ${word}`).width > w - 2 * x) { put(); line = word; }
+      else line = line ? `${line} ${word}` : word;
+    }
+    put(true);
+    return y;
+  };
+  g.fillStyle = "#96525f";
+  let y = lay(`Open when ${when}`, "italic 58px Newsreader,Georgia,serif", 110, 190, 70) + 105;
+  g.fillStyle = "#2b1a4a";
+  for (const line of lines) { y = lay(line, `124px ${hand}`, 110, y, 146, true) + 42; beat += 0.35; }
+  g.font = `112px ${hand}`; g.fillText("Marvelous", 110, 1590); ink(110, g.measureText("Marvelous").width, 1470, 1700, 700);
+  // a small pen tulip beside the name
+  g.strokeStyle = "#2b1a4a"; g.lineWidth = 6; g.lineCap = g.lineJoin = "round";
+  g.stroke(new Path2D("M905 1650C930 1560 915 1500 922 1440M922 1440C860 1440 842 1370 868 1300C890 1330 900 1345 905 1362C912 1330 925 1300 940 1282C950 1310 958 1338 960 1362C970 1340 985 1322 1003 1308C1016 1375 985 1438 922 1440M916 1580C880 1520 846 1500 818 1492C826 1550 860 1585 912 1600M920 1560C950 1505 985 1485 1016 1482C1006 1535 975 1570 918 1582"));
+  ink(800, 240, 1270, 1665, 260);
+  for (let i = 0; i < LINES; i++) { const q = done[i] || [2, 2, 0, 1, 0, 0]; rows.value[i].set(q[0], q[1], q[2], q[3]); beats.value[i].set(q[4], q[5]); }
+  writeFor = beat; pen.value = 0;
+  letterMap.needsUpdate = true;
+  $("read").textContent = `Open when ${when}. ${lines.join(" ")} Marvelous`;
+}
+
+// ---------- moving things ----------
+const tweens = new Set(), ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - pow(-2 * k + 2, 3) / 2);
+const tween = (seconds, step) => new Promise((done) => {
+  if (calm) { step(1); return done(); }
+  tweens.add({ from: clock, seconds, step, done });
+});
+const glide = (o, seconds, to) => {
+  const p = o.position.clone(), q = o.quaternion.clone(), s = o.scale.x;
+  return tween(seconds, (k) => {
+    if (to.p) o.position.lerpVectors(p, to.p, k);
+    if (to.q) o.quaternion.slerpQuaternions(q, to.q, k);
+    if (to.s) o.scale.setScalar(s + (to.s - s) * k);
+  });
+};
+const swing = (o, seconds, to) => { const from = o.rotation.x; return tween(seconds, (k) => (o.rotation.x = from + (to - from) * k)); };
+const veil = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshBasicMaterial({ color: 0x1c020c, transparent: true, opacity: 0, depthWrite: false }));
+veil.visible = false; veil.position.z = -5; camera.add(veil); scene.add(camera);
+const shade = (to) => { const from = veil.material.opacity; veil.visible = true; return tween(0.7, (k) => { veil.material.opacity = from + (to - from) * k; veil.visible = veil.material.opacity > 0.01; }); };
+const view = (d) => { const h = 2 * d * Math.tan((camera.fov * PI) / 360); return [h * camera.aspect, h]; };
+const ahead = (x, y, d) => new THREE.Vector3(x, y, -d).applyMatrix4(camera.matrixWorld);
+
+let open = null, busy = false, near = 0, writing = false, begun = false, hold = 0;
+async function unseal() {
+  if (begun) return;
+  begun = true; hold = 1; $("hint").style.opacity = 0; $("unseal").remove();
+  halves.forEach((half, k) => { const side = k ? 1 : -1, from = half.position.x;
+    tween(0.9, (q) => { half.position.set(from + side * 0.5 * q, -1.5 * q * q, 0.35 * q); half.rotation.set(1.6 * q, side * 2.2 * q, -side * 1.8 * q); }); });
+  tween(0.6, (k) => (hero.flap.position.z = 0.034 - 0.046 * k));
+  tween(0.9, (k) => (heat.material.opacity = 1 - k));
+  await swing(hero.flap, 0.8, -PI);
+  mouth.copy(hero.env.localToWorld(new THREE.Vector3(0, 0.25, 0.1)));
+  burst = 1; loosePetals.visible = true; plant(); vase.visible = true;
+  for (const half of halves) half.visible = false;
+  envelopes.forEach(({ env }) => env.scale.setScalar(0.001)); ring.visible = true;
+  tween(2.4, (k) => (burst = 1 - k));
+  shade(0);
+  const [, vh] = view(4.4);
+  glide(hero.env, 1.3, { p: ahead(0, -1.1 * vh, 4.4) }).then(() => scene.remove(hero.env));
+  document.body.classList.remove("sealed");
+  await Promise.all(envelopes.map((e, i) => tween(0.5 + 0.13 * i, () => {}).then(() => tween(1.2, (k) => {
+    e.env.position.set(0, 0.3 + (e.y - 0.3) * k, 0.2 + (reach - 0.2) * k); e.env.scale.setScalar(max(0.001, k)); e.env.rotation.y = (1 - k) * -3;
+  })))) ;
+  landed = true; $("all").hidden = false;
+  $("hint").textContent = "Spin them. Tap one to open it."; $("hint").style.opacity = "";
+}
+let landed = false;
+$("unseal").addEventListener("click", unseal);
+async function reveal(i) {
+  if (!begun || busy || open !== null) return;
+  busy = true; open = i; speed = 0;
+  document.body.classList.add("reading"); if (i !== FLOWER) document.documentElement.dataset.reading = "";
+  if (!seen.includes(i)) seen.push(i);
+  try { localStorage.setItem("opened", JSON.stringify(seen)); } catch {}
+  const { env, letter, foot, flap } = envelopes[i], [vw, vh] = view(4.2), face = camera.quaternion.clone();
+  if (i !== FLOWER) write(NOTES[i]);
+  scene.attach(env);
+  const size = min((0.84 * vw) / EW, (0.4 * vh) / EH);
+  shade(i === FLOWER ? 0 : 0.78);
+  await glide(env, 1, { p: ahead(0, -0.06 * vh, 4.2), q: face, s: size });
+  tween(0.7, (k) => (flap.position.z = 0.034 - 0.046 * k));
+  await swing(flap, 0.7, -PI);
+  if (i === FLOWER) {
+    plant();
+    glide(env, 0.9, { p: ahead(0, -1.2 * vh, 4.2) });
+    await tween(1.3, (k) => (near = k));
+    $("read").textContent = `${PETALS[S.petal][0]} ${NAMES[S.flower]}. For you, my princess.`;
+  } else {
+    await glide(letter, 0.7, { p: new THREE.Vector3(0, EH * 0.86, 0.013) });
+    scene.attach(letter);
+    const [rw, rh] = view(3.7), big = min((0.9 * rw) / LW, (0.72 * rh) / (2 * LH));
+    glide(env, 0.8, { p: ahead(0, -0.62 * vh, 4.4) });
+    await glide(letter, 0.8, { p: ahead(0, 0.055 * rh + (LH / 2) * big, 3.7), q: face, s: big });
+    await swing(foot, 0.6, 0);
+    writing = !calm; if (calm) pen.value = 99;
+  }
+  $("cap").hidden = i !== FLOWER; $("song").hidden = i !== SONG;
+  $("bar").classList.add("on"); $("shut").focus({ preventScroll: true });
+  busy = false;
+}
+async function hide() {
+  if (busy || open === null) return;
+  busy = true; writing = false;
+  const i = open, { env, letter, foot, flap, slot, y } = envelopes[i];
+  $("bar").classList.remove("on");
+  if (i === FLOWER) await tween(0.9, (k) => (near = 1 - k));
+  else {
+    await swing(foot, 0.4, PI);
+    env.attach(letter);
+    await glide(letter, 0.5, { p: new THREE.Vector3(0, EH * 0.86, 0.013), q: new THREE.Quaternion(), s: 1 });
+    await glide(letter, 0.4, { p: new THREE.Vector3(0, 0, 0.013) });
+  }
+  tween(0.5, (k) => (flap.position.z = -0.012 + 0.046 * k));
+  await swing(flap, 0.5, -0.4);
+  slot.attach(env); shade(0);
+  await glide(env, 0.8, { p: new THREE.Vector3(0, y, reach), q: new THREE.Quaternion(), s: 1 });
+  document.body.classList.remove("reading"); delete document.documentElement.dataset.reading;
+  $("all").children[i].focus({ preventScroll: true });
+  open = null; busy = false;
+}
+$("shut").addEventListener("click", hide);
+addEventListener("keydown", (e) => e.key === "Escape" && hide());
+
+// ---------- touch: drag to spin, tap to open ----------
+let spin = 0.0, speed = 0, target = null, press = null, tilt = 0, tiltTo = 0;
+const ray = new THREE.Raycaster(), spot = new THREE.Vector2();
+const hit = (e) => {
+  spot.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2);
+  ray.setFromCamera(spot, camera);
+  return ray.intersectObjects(ring.children, true)[0]?.object.userData.i;
+};
+canvas.addEventListener("pointerdown", (e) => {
+  if (writing) { pen.value = writeFor + 1; writing = false; return; }     // a tap finishes the letter at once
+  if (open !== null || press) return;
+  press = { id: e.pointerId, x: e.clientX, y: e.clientY, last: e.clientX, at: performance.now(), far: false };
+  canvas.setPointerCapture(e.pointerId); target = null; speed = 0; canvas.classList.add("drag");
+});
+canvas.addEventListener("pointermove", (e) => {
+  tiltTo = (e.clientY / innerHeight - 0.5) * 0.12;
+  if (!press || !begun || e.pointerId !== press.id) return;
+  if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 9) press.far = true;
+  const now = performance.now(), turn = ((e.clientX - press.last) / innerWidth) * min(3.4, 1.5 + camera.aspect);
+  spin += turn; speed = 0.6 * speed + 0.4 * (turn / max(0.008, (now - press.at) / 1000));
+  press.last = e.clientX; press.at = now;
+});
+const lift = (e) => {
+  if (!press || e.pointerId !== press.id) return;
+  const { far, at } = press;
+  press = null; canvas.classList.remove("drag");
+  if (performance.now() - at > 90) speed = 0;
+  if (e.type === "pointerup" && !far && landed) { const i = hit(e); if (i !== undefined) reveal(i); }
+};
+canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+canvas.addEventListener("pointerup", lift); canvas.addEventListener("pointercancel", lift);
+
+// The same ten envelopes as real buttons, for keyboards and screen readers.
+$("all").innerHTML = NOTES.map(([when], i) => `<button type="button" data-i="${i}">Open when ${when}</button>`).join("");
+$("all").addEventListener("click", (e) => e.target.dataset.i && reveal(+e.target.dataset.i));
+$("all").addEventListener("focusin", (e) => {
+  if (!e.target.matches(":focus-visible") || open !== null) return;
+  const to = -envelopes[+e.target.dataset.i].a;
+  target = to + TAU * Math.round((spin - to) / TAU);
+});
+
+// ---------- every frame ----------
+let clock = 0, home = 12;
+function fit() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setPixelRatio(min(devicePixelRatio, quality)); renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  const t = Math.tan((camera.fov * PI) / 360);
+  reach = 2.05 + 0.95 * smooth(0.8, 1.5, camera.aspect);
+  for (const { env, slot } of envelopes) if (env.parent === slot && landed) env.position.z = reach;
+  home = reach - 2.05 + max(3.55 / t, 1.62 / (t * camera.aspect) + 0.4) + 1.6;
+  {
+    const [mw, mh] = view(home + 8), wide = smooth(0.8, 1.3, camera.aspect);
+    moon.position.set((0.13 + 0.17 * wide) * mw, 0.32 + (0.25 + 0.07 * wide) * mh, -8); moon.scale.setScalar(0.24 * mh);
+  }
+  if (!begun) {
+    step(0); veil.visible = true; veil.material.opacity = 0.82;
+    const [vw, vh] = view(4.4);
+    hero.env.position.copy(ahead(0, 0.02 * vh, 4.4)); hero.env.quaternion.copy(camera.quaternion); hero.env.scale.setScalar(min((0.8 * vw) / EW, (0.5 * vh) / EH));
+  }
+  if (calm || paused) step(0);
+}
+let quality = 2, slow = 0, paused = false, last = 0;
+function step(dt) {
+  clock += dt;
+  for (const t of tweens) {
+    const k = min(1, (clock - t.from) / t.seconds);
+    t.step(ease(k));
+    if (k === 1) { tweens.delete(t); t.done(); }
+  }
+  if (writing) { pen.value += dt; if (pen.value > writeFor) writing = false; }
+  if (!begun) {
+    hold = min(1, max(0, hold + (press ? dt / 1.1 : -dt * 2)));
+    const shake = 0.05 * hold * sin(clock * 55);
+    halves.forEach((half, k) => { half.position.x = (k ? 1 : -1) * 0.011 * hold; half.rotation.z = shake + (k ? -1 : 1) * 0.07 * hold * hold; });
+    heat.material.opacity = 0.9 * hold; hero.env.rotation.z = calm ? 0 : 0.012 * sin(clock * 1.3);
+    if (hold === 1 || (calm && press)) unseal();
+  }
+  stars.forEach((o, i) => (o.material.opacity = calm ? 0.9 : 0.72 + 0.28 * sin(clock * (1.1 + i) + i * 2)));
+  dust.position.y = 0.25 * sin(clock * 0.3); dust.rotation.y = clock * 0.04; dust.visible = begun; glow.visible = halo.visible = begun;
+  if (target !== null) { spin += (target - spin) * min(1, dt * 6 + (calm ? 1 : 0)); if (abs(target - spin) < 0.002) target = null; }
+  else if (!press && open === null) { spin += speed * dt; speed *= exp(-2.2 * dt); if (!calm && abs(speed) < 0.12) spin += 0.1 * dt; }
+  ring.rotation.y = spin; vase.rotation.y = 0.25 * clock + spin * 0.3;
+  tilt += ((open === null ? tiltTo : tilt) - tilt) * min(1, dt * 3);
+  envelopes.forEach(({ env, slot, y }, i) => { if (landed && env.parent === slot && open !== i) env.position.y = y + (calm ? 0 : 0.045 * sin(clock * 1.1 + i * 1.7)); });
+  time.value = calm ? 99 : clock - bloomAt;
+  const d = home + (5.4 / min(1, camera.aspect * 1.45) + 1.2 * smooth(0.8, 1.3, camera.aspect) - home) * near;
+  camera.position.set(0, 0.32 * (1 - near) + 0.55 * near + d * sin(tilt), d * cos(tilt));
+  camera.lookAt(0, 0.32 * (1 - near) + (0.05 - 0.36 * smooth(0.8, 1.3, camera.aspect)) * near, 0); camera.updateMatrixWorld();
+  ring.visible = vase.visible && near < 0.98; ring.position.z = 0; ring.scale.setScalar(1 + near * 1.6);
+  fall(clock); renderer.render(scene, camera);
+}
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = min(0.05, (now - last) / 1000); last = now;
+  if (paused || document.hidden) return;
+  slow = 0.95 * slow + 0.05 * dt;
+  if (slow > 0.034 && quality > 1 && clock > 3) { if (key.castShadow) key.castShadow = false; else quality = max(1, quality - 0.5); slow = 0; fit(); }   // keep weak phones smooth
+  step(dt);
+}
+fit(); addEventListener("resize", fit);
+fall(0); canvas.classList.add("on"); requestAnimationFrame(loop);
+globalThis.stage = { tick: (d) => step(d), step: (s) => { for (let i = 0; i < s * 20; i++) step(0.05); }, pause: () => (paused = true), info: () => renderer.info.render, at: (i) => { const v = envelopes[i].env.getWorldPosition(new THREE.Vector3()), z = v.z; v.project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight, z]; } };
 </script>
 </body>
 </html>
