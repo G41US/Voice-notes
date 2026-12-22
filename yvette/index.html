@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open when, for Yvette</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+:root{color-scheme:dark;--wine:#3a081c;--blush:#f7d6d4;--fold:#eebfbf;--deep:#dca3a6;--red:#c4162f;--paper:#fffaf4;--ink:#3a081c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wine);color:var(--blush);font:18px/1.5 Newsreader,Georgia,serif;overflow-x:clip}
+button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:860px;margin:auto;padding:clamp(28px,7vw,64px) 16px 56px}
+h1{font:400 clamp(44px,12vw,76px)/1 Gloock,Georgia,serif;margin:0;color:var(--paper)}
+header p{margin:14px 0 30px;max-width:30em}
+#all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:680px){#all{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+.env{position:relative;display:block;aspect-ratio:1/.92;background:var(--blush);color:var(--ink);border-radius:6px;overflow:hidden;transition:transform .2s}
+.env:hover{transform:translateY(-4px)}
+.env::before{content:"";position:absolute;inset:0 0 48%;background:var(--deep);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env::after{content:"";position:absolute;inset:0 0 50%;background:var(--fold);clip-path:polygon(0 0,100% 0,50% 100%)}
+.seal{position:absolute;z-index:1;left:50%;top:50%;width:42px;height:42px;margin:-25px 0 0 -21px;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:var(--red);box-shadow:inset 0 0 0 5px #a50f25,inset 0 0 0 6px #dd4457;color:#ffe3e0;font:22px/42px Gloock,Georgia,serif;text-align:center}
+.env b{position:absolute;left:10px;right:10px;bottom:0;height:37%;display:grid;place-items:center;text-align:center;font-weight:500;font-size:17px;line-height:1.15;text-wrap:balance}
+.env.seen .seal{background:none;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+.env.wide{grid-column:1/-1;aspect-ratio:auto;height:170px}
+.wide b{font-size:22px}
+footer{margin-top:34px;font-style:italic}
+</style>
+<main>
+<header><h1>Yvette</h1><p>Nine envelopes, all yours. Open each one when you need it. Or all of them tonight, I know you.</p></header>
+<div id="all"></div>
+<footer>Always, Marvelous</footer>
+</main>
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--wine);color:var(--ink);overflow:hidden auto}
+dialog::backdrop{background:var(--wine)}
+.stage{min-height:100%;display:grid;grid-template-rows:1fr auto;justify-items:center;padding:20px 16px 28px;gap:22px}
+.open{position:relative;width:min(100%,430px);align-self:center;padding:0 14px;overflow:hidden;border-radius:0 0 8px 8px}
+.back{position:absolute;inset:auto 0 0;height:190px;background:var(--deep)}
+.back::before{content:"";position:absolute;inset:auto 0 100%;height:100px;background:var(--fold);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.letter{position:relative;background:var(--paper);border-radius:4px 4px 0 0;padding:34px 26px 170px;animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) both}
+.letter h2{margin:0 0 18px;font:400 italic 18px/1.3 Newsreader,Georgia,serif;color:#96525f}
+.letter p{margin:0;font:400 clamp(27px,7.6vw,34px)/1.22 Gloock,Georgia,serif;text-wrap:pretty}
+.letter p+p{margin-top:16px}
+.letter i{display:block;margin-top:24px;font-size:19px}
+.pocket{position:absolute;inset:auto 0 0;height:150px;background:var(--blush);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%)}
+.pocket::after{content:"";position:absolute;inset:0;background:var(--fold);clip-path:polygon(0 100%,50% 40%,100% 100%)}
+@keyframes rise{from{transform:translateY(75%)}}
+#shut{min-height:50px;padding:0 34px;border-radius:25px;background:var(--red);color:#fff;font-size:18px;text-align:center;line-height:50px}
+#flowers{width:min(100%,560px,calc((100svh - 170px)*.88));align-self:center;text-align:center;color:var(--paper)}
+#flowers canvas{display:block;width:calc(100% + 32px);margin:0 -16px;max-width:none}
+#flowers p{margin:0;font:400 30px/1.2 Gloock,Georgia,serif}
+[hidden]{display:none!important}
+</style>
+<dialog id="box" aria-labelledby="when"><div class="stage">
+<div class="open" id="open"><div class="back"></div><div class="letter" id="letter"><h2 id="when"></h2><div id="words"></div><i>Marvelous</i></div><div class="pocket"></div></div>
+<div id="flowers" hidden><div id="vase"></div><p>For you, my princess.</p></div>
+<button id="shut" type="button">Close</button>
+</div></dialog>
+<script>
+const NOTES = [
+  ["you miss me", "I love the way you talk.", "So don’t just miss me. Call me."],
+  ["you’re being independent", "I love the way you act like you’re so independent.", "At the end of the day, you’re still my princess."],
+  ["you don’t feel perfect", "You’re perfect to me.", "Even when you say you’re not."],
+  ["you’re feeling mean", "I love when you’re mean sometimes, at the right times.", "It’s hot."],
+  ["you need to talk", "I love when you speak to me from your soul.", "I feel everything."],
+  ["you see a mirror", "See those eyes?", "I love them."],
+  ["you forget who you are", "I love how you carry yourself.", "With grace."],
+  ["you just want to hear it", "I love you, Yvette."],
+  ["you want flowers"],
+];
+const $ = (id) => document.getElementById(id);
+let seen = [];
+try { seen = JSON.parse(localStorage.getItem("opened")) || []; } catch {}
+const mark = (i) => {
+  if (!seen.includes(i)) seen.push(i);
+  try { localStorage.setItem("opened", JSON.stringify(seen)); } catch {}
+  $("all").children[i].classList.add("seen");
+};
+$("all").innerHTML = NOTES.map(([when], i) => `<button type="button" class="env${seen.includes(i) ? " seen" : ""}${i === 8 ? " wide" : ""}" data-i="${i}"><span class="seal" aria-hidden="true">Y</span><b>Open when ${when}</b></button>`).join("");
+$("all").addEventListener("click", (e) => {
+  const env = e.target.closest(".env");
+  if (!env) return;
+  const i = +env.dataset.i, [when, ...lines] = NOTES[i], flowers = i === 8;
+  $("when").textContent = `Open when ${when}`;
+  $("words").innerHTML = lines.map((l) => `<p>${l}</p>`).join("");
+  $("open").hidden = flowers; $("flowers").hidden = !flowers;
+  $("box").showModal(); $("box").scrollTop = 0; mark(i);
+  if (flowers) bloom();
+});
+$("shut").addEventListener("click", () => $("box").close());
+$("box").addEventListener("close", () => cancelAnimationFrame(playing));
+let playing = 0;
+</script>
+<script>
+// ---------- the rose bouquet ----------
+const W = 1080, H = 1920, ART = 1188, COLS = 216, ROWS = 132;
+const TAU = Math.PI * 2, { sin, cos, exp, sqrt, abs, max, min, PI, pow } = Math;
+const PETALS = [["Red", [120, 8, 22], [240, 66, 70]]];
+const PAPERS = [["Blush", [196, 78, 108], [255, 176, 192], [255, 250, 244]]];
+const FLOWERS = { rose: { make: rose, lift: 0.1 } };
+const S = { flower: "rose", petal: 0, paper: 0 };
+// ---------- maths ----------
+let seed = 7;
+function random() {
+  let t = (seed += 0x6d2b79f5);
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+const between = (a, b) => a + (b - a) * random();
+const bell = () => sqrt(-2 * Math.log(1 - random())) * cos(TAU * random());
+const clamp = (x) => max(0, min(1, x));
+const smooth = (a, b, x) => ((x = clamp((x - a) / (b - a))), x * x * (3 - 2 * x));
+const mix = (a, b, t) => [0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * t);
+const tint = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+const plus = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+const cross = (a, b) => [
+  a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit = (v) => tint(v, 1 / (Math.hypot(v[0], v[1], v[2]) + 1e-9));
+const LEAF = [52, 110, 44];
+
+function facing(axis, spin = 0) {
+  axis = unit(axis);
+  const a = unit(cross(axis, [0.31, 0.12, 0.94])), b = cross(axis, a);
+  const c = cos(spin), s = sin(spin);
+  return [plus(tint(a, c), b, s), plus(tint(b, c), a, -s), axis];
+}
+const place = (at, f, k, x, y, z) => [0, 1, 2].map(
+  (i) => at[i] + k * (x * f[0][i] + y * f[1][i] + z * f[2][i]));
+
+// ---------- every surface becomes points ----------
+const STRIDE = 40;
+let bytes, floats, small, count;
+function reset() {
+  bytes = new ArrayBuffer(STRIDE * 900000);
+  floats = new Float32Array(bytes); small = new Int8Array(bytes); count = 0;
+}
+function surface(ns, nu, born, grow, from, scatter, shape) {
+  const P = [], C = [];
+  for (let i = 0; i < ns; i++) for (let j = 0; j < nu; j++) {
+    const [pos, color] = shape(i / (ns - 1), (2 * j) / (nu - 1) - 1);
+    P.push(pos); C.push(color);
+  }
+  for (let i = 0; i < ns; i++) for (let j = 0; j < nu; j++) {
+    const n = i * nu + j, p = P[n];
+    const down = plus(P[min(ns - 1, i + 1) * nu + j], P[max(0, i - 1) * nu + j], -1);
+    const over = plus(P[i * nu + min(nu - 1, j + 1)], P[i * nu + max(0, j - 1)], -1);
+    const start = (from || p).map((v) => v + (scatter ? bell() * scatter : 0));
+    put(p, unit(cross(down, over)), C[n], start, typeof born === "function" ? born(i / (ns - 1)) : born, grow);
+  }
+}
+function put(p, n, c, start, born, grow) {
+  const f = (count * STRIDE) / 4, b = count * STRIDE + 32;
+  floats.set(p, f); floats.set(start, f + 3); floats[f + 6] = born; floats[f + 7] = grow;
+  for (let i = 0; i < 3; i++) { small[b + i] = n[i] * 127; small[b + 4 + i] = min(255, max(0, c[i])); }
+  count++;
+}
+
+// ---------- flowers ----------
+
+function rose(at, axis, size, born, [deep, light]) {
+  const f = facing(axis, random() * TAU), petals = 21;
+  for (let k = 0; k < petals; k++) {
+    const q = k / (petals - 1);              // 0 = heart of the rose, 1 = outside
+    const turn = 2.39996 * k, span = 1.7 - 0.85 * q, glow = between(0.9, 1.08);
+    const wide = 0.012 + 0.18 * pow(q, 1.1), tall = 0.27 - 0.07 * q;
+    surface(26, 38, born + 0.5 * q, 0.8, at, 0, (s, u) => {
+      const round = 1 - 0.2 * pow(abs(u), 4);
+      const open = q * q * pow(s, 3) * 0.13;
+      const r = wide * (0.3 + 0.7 * sin(1.5 * s)) + open + 0.012 * u;
+      const z = tall * s * round - 0.07 * q * pow(s, 6);
+      const a = turn + span * u;
+      const rim = smooth(0.72, 1, s), hollow = 0.55 + 0.45 * smooth(0.1, 0.85, s);
+      const color = mix(deep, light, 0.18 + 0.3 * q * s + 0.52 * rim);
+      return [
+        place(at, f, size, r * cos(a), r * sin(a), z - 0.02),
+        tint(color, hollow * glow * (1 - 0.25 * smooth(0.8, 1, abs(u)))),
+      ];
+    });
+  }
+}
+
+
+
+// ---------- everything around the flowers ----------
+function tube(path, radius, color, born, grow, from) {
+  const n = path.length - 1, dir = unit(plus(path[n], path[0], -1));
+  const [a, b] = facing(dir);
+  surface(n > 1 ? 80 : 30, 10, born, grow, from, 0, (s, u) => {
+    const k = min(n - 1, Math.floor(s * n)), p = mix(path[k], path[k + 1], s * n - k);
+    return [plus(plus(p, a, radius * cos(PI * u)), b, radius * sin(PI * u)), color];
+  });
+}
+
+function wrap([, dark, light]) {
+  for (let layer = 0; layer < 2; layer++)
+    surface(200, 820, (v) => 0.3 + 1.7 * v, 0.6, null, 0.13, (v, u) => {
+      const a = PI * u, corner = abs(((((a / TAU + 1) * 5 + layer / 2) % 1) * 2) - 1);
+      const fold = sin(a * 15 + layer * 2) * 0.5 + sin(a * 37 + layer) * 0.25;
+      const y = -0.95 + v * (1.12 + 0.26 * pow(corner, 1.5) - 0.1 * layer);
+      const r = 0.13 + (0.66 + 0.06 * layer) * pow(v, 0.92) + 0.022 * fold * smooth(0, 0.5, v)
+        + 0.09 * smooth(0.82, 1, v) * corner + 0.012 * layer;
+      const color = mix(dark, light, clamp(0.42 + 0.26 * fold + 0.3 * smooth(0.3, 1, v)));
+      return [[r * sin(a), y, r * cos(a)], mix(color, [240, 240, 246], 0.6 * smooth(0.972, 0.985, v))];
+    });
+  surface(80, 420, (v) => 0.3 - 0.3 * v, 0.6, null, 0.13, (v, u) => {
+    const a = PI * u, fold = sin(a * 15) * 0.5 + sin(a * 26 + 1) * 0.3;
+    const r = 0.13 + 0.17 * pow(v, 0.8) + 0.03 * fold * v;
+    return [[r * sin(a), -0.95 - 0.5 * v + 0.03 * fold * v, r * cos(a)],
+      mix(dark, light, clamp(0.5 + 0.4 * fold))];
+  });
+}
+
+function ribbon(color) {
+  const knot = [0, -0.95, 0.19];
+  surface(12, 200, 2.1, 0.5, null, 0.1, (v, u) => [
+    [0.165 * sin(PI * u), -1 + 0.1 * v, 0.165 * cos(PI * u)], tint(color, 0.85)]);
+  for (const side of [-1, 1]) {
+    surface(150, 16, 2.4, 0.6, knot, 0, (t, u) => {
+      const w = (u + 1) / 2, loop = sin(PI * t);
+      const p = [side * loop * (0.3 + 0.03 * w), 0.1 * sin(TAU * t) + 0.09 * loop, 0.05 * loop + 0.05 * w];
+      return [plus(knot, p), tint(color, 0.72 + 0.28 * cos(TAU * t))];
+    });
+    surface(130, 16, 2.5, 0.6, knot, 0, (t, u) => {
+      const x = side * (0.03 + 0.17 * t + 0.02 * sin(6 * t)) + 0.021 * (u + 1);
+      const p = [x, -0.52 * t + 0.01 * u * side, 0.03 + 0.1 * t + 0.03 * sin(9 * t)];
+      return [plus(knot, p), tint(color, 0.86 + 0.14 * sin(9 * t + side))];
+    });
+  }
+}
+
+function bouquet() {
+  seed = 7;
+  reset();
+  const kind = FLOWERS[S.flower], colors = PETALS[S.petal].slice(1), paper = PAPERS[S.paper];
+  const heart = [0, 0.22, 0], tie = [0, -0.9, 0];
+  wrap(paper);
+  ribbon(paper[3]);
+  surface(110, 260, 2.2, 1.2, tie, 0, (s, u) => {       // dark leaves fill the gaps
+    const v = s * PI * 0.62, a = PI * u, r = 0.5 + 0.03 * sin(a * 9) * sin(v * 11);
+    return [plus(heart, [sin(v) * sin(a), cos(v), sin(v) * cos(a)], r), tint(LEAF, 0.45)];
+  });
+  const out = (tilt, a) => [sin(tilt) * sin(a), cos(tilt), sin(tilt) * cos(a)];
+  for (const [n, tilt, size, born] of [[1, 0, 1, 2.8], [5, 42, 0.94, 3], [9, 70, 0.74, 3.5]])
+    for (let k = 0; k < n; k++) {
+      const wobble = n > 1 ? between(-4, 4) : 0;
+      const axis = out(((tilt + wobble) * PI) / 180, (TAU * (k + (n === 9) / 2)) / n);
+      const at = plus(heart, axis, between(0.58, 0.65));
+      tube([tie, plus(tint(tie, 0.4), at, 0.5), at], 0.02, LEAF, 1.5, 1, tie);
+      kind.make(at, plus(axis, [0, kind.lift, 0]), size * (kind.size || 1), born + 0.13 * k, colors);
+    }
+  for (let k = 0; k < 34; k++) {
+    const axis = out(between(0.31, 1.45), k * 2.39996), base = plus(heart, axis, 0.5);
+    const f = facing(axis, random() * TAU), born = 3.8 + 0.03 * k;
+    if (k % 2) surface(40, 18, born, 0.8, base, 0, (s, u) => [
+      place(base, f, 1, 0.16 * s, 0.085 * sin(PI * pow(s, 0.8)) * u, 0.36 * s + 0.03 * u * u),
+      tint(LEAF, 1.25 - 0.45 * exp(-((u * 7) ** 2)))]);
+    else for (let i = 0; i < 6; i++) {
+      const tip = place(base, f, 1, bell() * 0.07, bell() * 0.07, between(0.24, 0.36));
+      tube([base, tip], 0.005, [120, 150, 84], born, 0.8, base);
+      surface(10, 16, born, 0.8, base, 0, (s, u) => [
+        plus(tip, [sin(PI * s) * cos(PI * u), sin(PI * s) * sin(PI * u), cos(PI * s)], 0.021),
+        [250, 246, 232]]);
+    }
+  }
+}
+
+const LOOSE = 70;
+const loose = Array.from({ length: LOOSE }, () => Array.from({ length: 8 }, random));
+function falling(t) {                                    // loose petals, same path every loop
+  const [, deep, light] = PETALS[S.petal], color = mix(deep, light, 0.6), first = count;
+  for (const q of loose) {
+    const f = facing([sin(t * 1.3 + q[0] * 9), cos(t + q[1] * 9), q[2]], t + q[3] * 6);
+    const a = q[4] * TAU + 0.25 * t, r = 0.9 + 0.9 * q[5];
+    const at = [r * sin(a), 1.7 - ((q[6] * 3.6 + t * (0.22 + 0.2 * q[7])) % 3.6), r * cos(a)];
+    for (let i = 0; i < 12; i++) for (let j = 0; j < 8; j++) {
+      const s = i / 5.5 - 1, u = j / 3.5 - 1;
+      const p = place(at, f, 1, 0.045 * s, 0.024 * u * sqrt(1.05 - s * s), 0.012 * s * s);
+      put(p, f[2], color, p, -1, 1);
+    }
+  }
+  const part = new Uint8Array(bytes, first * STRIDE, (count - first) * STRIDE);
+  count = first;
+  return part;
+}
+
+// ---------- drawing: points, then one colour per cell, then letters ----------
+const POINTS_VS = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 P; layout(location=1) in vec3 O; layout(location=2) in vec2 B;
+layout(location=3) in vec3 N; layout(location=4) in vec3 C;
+uniform float t, close; out vec3 col;
+void main(){
+  float e = 1. - pow(1. - clamp((t - B.x) / B.y, 0., 1.), 3.);
+  float yaw = -1. + .42 * t, pitch = .30 + .14 * close;
+  float c = cos(yaw), s = sin(yaw), d = cos(pitch), h = sin(pitch);
+  mat3 m = transpose(mat3(c, 0., s,  s*h, d, -c*h,  -s*d, h, c*d));
+  vec3 p = m * (mix(O, P, e) - vec3(0., .4 * close, 0.)), n = normalize(m * N + vec3(0., 0., 1e-5));
+  if (n.z < 0.) n = -n;
+  float depth = 5.2 - p.z, zoom = (1.62 + 1.25 * close) * 1080. / depth;
+  vec3 L = normalize(vec3(-.45, .75, .62));
+  float shine = pow(max(dot(n, normalize(L + vec3(0., 0., 1.))), 0.), 24.);
+  col = C * (.22 + .95 * max(dot(n, L), 0.) + .42 * n.z) + .10 * shine;
+  gl_PointSize = 1. + close;
+  gl_Position = t < B.x ? vec4(9., 9., 9., 1.)
+    : vec4(p.x * zoom / 540., p.y * zoom / 594., (depth - 2.) / 3. - 1., 1.);
+}`;
+const POINTS_FS = `#version 300 es
+precision highp float; in vec3 col; out vec4 o; void main(){ o = vec4(col, 1.); }`;
+const QUAD_VS = `#version 300 es
+void main(){ gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0., 1.); }`;
+const CELLS_FS = `#version 300 es
+precision highp float; uniform sampler2D img; uniform highp sampler2D deep; out vec4 o;
+void main(){
+  ivec2 base = ivec2(gl_FragCoord.xy) * 2, top = ivec2(431, 263); vec4 sum = vec4(0.);
+  for (int k = 0; k < 4; k++) {
+    ivec2 p = base + ivec2(k % 2, k / 2); vec4 c = texelFetch(img, p, 0);
+    float z = texelFetch(deep, p, 0).r, near = z;
+    for (int j = -1; j < 2; j++) for (int i = -1; i < 2; i++)
+      near = min(near, texelFetch(deep, clamp(p + ivec2(i, j), ivec2(0), top), 0).r);
+    sum += vec4(c.rgb * (1. - .62 * smoothstep(.05, .16, (z - near) * 6.)), 1.) * c.a;
+  }
+  o = vec4(sum.rgb / max(sum.a, 1.), step(2., sum.a));
+}`;
+const LETTERS_FS = `#version 300 es
+precision highp float; uniform sampler2D cells, font; out vec4 o;
+float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+void main(){
+  vec2 px = floor(gl_FragCoord.xy); ivec2 cell = ivec2(px / vec2(5., 9.));
+  vec4 c = texelFetch(cells, cell, 0);
+  int letter = int(hash(vec2(cell)) * 32.);
+  float ink = texelFetch(font, ivec2(letter * 5, 0) + ivec2(px) - cell * ivec2(5, 9), 0).r;
+  vec2 g = vec2((px.x - 540.) / 430., (px.y - 668.) / 480.);
+  vec3 back = vec3(58., 8., 28.) / 255. + vec3(60., 14., 26.) / 255. * smoothstep(1., 0., length(g) * .8);
+  o = vec4(c.a > .5 ? pow(c.rgb, vec3(.8)) * (.72 + .8 * ink) : back, 1.);
+}`;
+
+const glCanvas = Object.assign(document.createElement("canvas"), { width: W, height: ART });
+const gl = glCanvas.getContext("webgl2", { antialias: false, alpha: false });
+let G;
+function setup() {
+  const program = (vs, fs) => {
+    const p = gl.createProgram();
+    for (const [kind, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const s = gl.createShader(kind);
+      gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+    }
+    gl.linkProgram(p);
+    return p;
+  };
+  const texture = (format, w, h) => {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, format, w, h);
+    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
+    return t;
+  };
+  const target = (color, depth) => {
+    const f = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, color, 0);
+    if (depth) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depth, 0);
+    return f;
+  };
+  const points = () => {
+    const vao = gl.createVertexArray(), buffer = gl.createBuffer();
+    gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    [[3, gl.FLOAT, false, 0], [3, gl.FLOAT, false, 12], [2, gl.FLOAT, false, 24],
+      [3, gl.BYTE, true, 32], [3, gl.UNSIGNED_BYTE, true, 36]].forEach(([n, type, norm, at], i) => {
+      gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, type, norm, STRIDE, at);
+    });
+    return { vao, buffer, n: 0 };
+  };
+  const big = document.createElement("canvas"), tiny = document.createElement("canvas");
+  big.width = 160 * 8; big.height = 72; tiny.width = 160; tiny.height = 9;
+  const b = big.getContext("2d"), s = tiny.getContext("2d");
+  b.fillStyle = "#fff"; b.font = "62px Menlo,Consolas,monospace"; b.textAlign = "center"; b.textBaseline = "middle";
+  [..."0123456789abcdefxyz=+*()[]{}<>/#"].forEach((c, i) => b.fillText(c, i * 40 + 20, 38));
+  s.imageSmoothingQuality = "high"; s.drawImage(big, 0, 0, 160, 9);
+  const img = texture(gl.RGBA8, COLS * 2, ROWS * 2), deep = texture(gl.DEPTH_COMPONENT24, COLS * 2, ROWS * 2);
+  const cells = texture(gl.RGBA8, COLS, ROWS), font = texture(gl.RGBA8, 160, 9);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, tiny);
+  G = { img, deep, cells, font, f1: target(img, deep), f2: target(cells), main: points(), loose: points(),
+    dots: program(POINTS_VS, POINTS_FS), join: program(QUAD_VS, CELLS_FS), type: program(QUAD_VS, LETTERS_FS),
+    blank: gl.createVertexArray() };
+}
+function load(mesh, data, use) {
+  gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, data, use);
+  mesh.n = data.byteLength / STRIDE;
+}
+function pass(program, frame, w, h, inputs) {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, frame); gl.viewport(0, 0, w, h);
+  gl.useProgram(program);
+  Object.entries(inputs).forEach(([name, tex], i) => {
+    gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.uniform1i(gl.getUniformLocation(program, name), i);
+  });
+}
+function drawArt(t) {
+  load(G.loose, falling(t), gl.DYNAMIC_DRAW);
+  pass(G.dots, G.f1, COLS * 2, ROWS * 2, {});
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, null);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null);
+  gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(gl.getUniformLocation(G.dots, "t"), t);
+  gl.uniform1f(gl.getUniformLocation(G.dots, "close"), smooth(6.6, 8.6, t) * (1 - smooth(10.8, 12.8, t)));
+  for (const mesh of [G.main, G.loose]) { gl.bindVertexArray(mesh.vao); gl.drawArrays(gl.POINTS, 0, mesh.n); }
+  gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(G.blank);
+  pass(G.join, G.f2, COLS, ROWS, { img: G.img, deep: G.deep });
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  pass(G.type, null, W, ART, { cells: G.cells, font: G.font });
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+
+let made = false;
+function bloom() {
+  if (!gl) return;
+  if (!made) {
+    setup(); bouquet();
+    load(G.main, new Uint8Array(bytes, 0, count * STRIDE), gl.STATIC_DRAW);
+    glCanvas.setAttribute("role", "img"); glCanvas.setAttribute("aria-label", "A bouquet of red roses blooming");
+    $("vase").append(glCanvas); made = true;
+  }
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return drawArt(6);
+  const begin = performance.now();
+  let last = 0;
+  (function step(now) {
+    playing = requestAnimationFrame(step);
+    if (!now || now - last < 30) return;
+    last = now; drawArt(max(0, now - begin) / 1000);
+  })();
+}
+glCanvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); made = false; $("box").close(); });
+</script>
+</body>
+</html>
