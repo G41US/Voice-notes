@@ -31,10 +31,11 @@ header p{margin:14px 0 30px;max-width:30em}
 .env.seen .seal{background:none;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
 .env.wide{grid-column:1/-1;aspect-ratio:auto;height:170px}
 .wide b{font-size:22px}
+@media(min-width:680px){.env.wide{grid-column:span 2}}
 footer{margin-top:34px;font-style:italic}
 </style>
 <main>
-<header><h1>Yvette</h1><p>Nine envelopes, all yours. Open each one when you need it. Or all of them tonight, I know you.</p></header>
+<header><h1>Yvette</h1><p>Ten envelopes, all yours. Open each one when you need it. Or all of them tonight, I know you.</p></header>
 <div id="all"></div>
 <footer>Always, Marvelous</footer>
 </main>
@@ -50,8 +51,13 @@ dialog::backdrop{background:var(--wine)}
 .letter p{margin:0;font:400 clamp(27px,7.6vw,34px)/1.22 Gloock,Georgia,serif;text-wrap:pretty}
 .letter p+p{margin-top:16px}
 .letter i{display:block;margin-top:24px;font-size:19px}
+#song:not(:empty){margin-top:22px}
+#song iframe{display:block;width:100%;height:200px;border:0;border-radius:10px;background:var(--ink)}
+#song a{display:block;margin-top:8px;min-height:44px;line-height:44px;border-radius:22px;background:var(--ink);color:var(--paper);text-align:center;text-decoration:none}
 .pocket{position:absolute;inset:auto 0 0;height:150px;background:var(--blush);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%)}
 .pocket::after{content:"";position:absolute;inset:0;background:var(--fold);clip-path:polygon(0 100%,50% 40%,100% 100%)}
+.open:has(iframe) .letter{padding:22px 26px 96px}.open:has(iframe) .letter p+p{margin-top:6px}.open:has(iframe) .letter i{margin-top:10px}.open:has(iframe) .letter h2{margin-bottom:10px}
+.open:has(iframe) .pocket{height:90px}.open:has(iframe) .back{height:120px}
 @keyframes rise{from{transform:translateY(75%)}}
 #shut{min-height:50px;padding:0 34px;border-radius:25px;background:var(--red);color:#fff;font-size:18px;text-align:center;line-height:50px}
 #flowers{width:min(100%,560px,calc((100svh - 170px)*.88));align-self:center;text-align:center;color:var(--paper)}
@@ -60,7 +66,7 @@ dialog::backdrop{background:var(--wine)}
 [hidden]{display:none!important}
 </style>
 <dialog id="box" aria-labelledby="when"><div class="stage">
-<div class="open" id="open"><div class="back"></div><div class="letter" id="letter"><h2 id="when"></h2><div id="words"></div><i>Marvelous</i></div><div class="pocket"></div></div>
+<div class="open" id="open"><div class="back"></div><div class="letter" id="letter"><h2 id="when"></h2><div id="words"></div><div id="song"></div><i>Marvelous</i></div><div class="pocket"></div></div>
 <div id="flowers" hidden><div id="vase"></div><p>For you, my princess.</p></div>
 <button id="shut" type="button">Close</button>
 </div></dialog>
@@ -75,6 +81,7 @@ const NOTES = [
   ["you forget who you are", "I love how you carry yourself.", "With grace."],
   ["you just want to hear it", "I love you, Yvette."],
   ["you want flowers"],
+  ["you’re playing Sacrifice", "You said this song makes you think of me.", "So press play."],
 ];
 const $ = (id) => document.getElementById(id);
 let seen = [];
@@ -84,19 +91,20 @@ const mark = (i) => {
   try { localStorage.setItem("opened", JSON.stringify(seen)); } catch {}
   $("all").children[i].classList.add("seen");
 };
-$("all").innerHTML = NOTES.map(([when], i) => `<button type="button" class="env${seen.includes(i) ? " seen" : ""}${i === 8 ? " wide" : ""}" data-i="${i}"><span class="seal" aria-hidden="true">Y</span><b>Open when ${when}</b></button>`).join("");
+$("all").innerHTML = NOTES.map(([when], i) => `<button type="button" class="env${seen.includes(i) ? " seen" : ""}${i > 7 ? " wide" : ""}" data-i="${i}"><span class="seal" aria-hidden="true">Y</span><b>Open when ${when}</b></button>`).join("");
 $("all").addEventListener("click", (e) => {
   const env = e.target.closest(".env");
   if (!env) return;
   const i = +env.dataset.i, [when, ...lines] = NOTES[i], flowers = i === 8;
   $("when").textContent = `Open when ${when}`;
   $("words").innerHTML = lines.map((l) => `<p>${l}</p>`).join("");
+  $("song").innerHTML = i === 9 ? `<iframe src="https://www.youtube.com/embed/cC9nfCZMJfA?autoplay=1&playsinline=1&rel=0" title="Sacrifice by Mariah the Scientist" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a href="https://open.spotify.com/track/1vR0FAmbln2Qjpyg0TvG2J" target="_blank" rel="noopener">Play it on Spotify</a>` : "";
   $("open").hidden = flowers; $("flowers").hidden = !flowers;
   $("box").showModal(); $("box").scrollTop = 0; mark(i);
   if (flowers) bloom();
 });
 $("shut").addEventListener("click", () => $("box").close());
-$("box").addEventListener("close", () => cancelAnimationFrame(playing));
+$("box").addEventListener("close", () => { cancelAnimationFrame(playing); $("song").textContent = ""; });
 let playing = 0;
 </script>
 <script>
