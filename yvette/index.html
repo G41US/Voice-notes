@@ -33,6 +33,7 @@ header p{margin:6px 0 0;font-style:italic}
 #bar p{margin:0;font:400 28px/1.2 Gloock,Georgia,serif;color:var(--title);text-align:center}
 #bar a,#bar button{font:inherit;min-height:50px;line-height:50px;padding:0 32px;border:0;border-radius:25px;background:var(--red);color:#fff;text-decoration:none;cursor:pointer}
 #bar a{background:var(--paper);color:#3a081c}
+#bar #voice{min-width:178px;color:#3a081c;background:linear-gradient(90deg,#f0a9b4 var(--done,0%),var(--paper) var(--done,0%))}
 #bar div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 [hidden]{display:none!important}
@@ -47,7 +48,7 @@ header p{margin:6px 0 0;font-style:italic}
 <p id="hint">Press and hold the seal</p>
 <button id="unseal" type="button">Break the seal</button>
 <div id="all" hidden role="group" aria-label="Your envelopes"></div>
-<div id="bar"><p id="cap" hidden>For you, my princess.</p><div><a id="song" href="https://open.spotify.com/track/1vR0FAmbln2Qjpyg0TvG2J" target="_blank" rel="noopener" hidden>Play it on Spotify</a><button id="shut" type="button">Close</button></div></div>
+<div id="bar"><p id="cap" hidden>For you, my princess.</p><div><a id="song" href="https://open.spotify.com/track/1vR0FAmbln2Qjpyg0TvG2J" target="_blank" rel="noopener" hidden>Play it on Spotify</a><button id="voice" type="button" hidden>Hear my voice</button><button id="shut" type="button">Close</button></div></div>
 <div id="read" role="status" style="position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 <script type="module">
 // If 3D can't run on this phone, she still gets every letter on the simple page.
@@ -66,10 +67,12 @@ const NOTES = [
   ["you just want to hear it", "I love you, Yvette."],
   ["you want flowers"],
   ["you want to hear our song", "You said this song makes you think of me.", "So press play."],
+  ["you want to hear my voice", "There’s like a million things I’d like to say."],
 ];
 
 const $ = (id) => document.getElementById(id);
-const FLOWER = 8, SONG = 9;
+const FLOWER = 8, SONG = 9, VOICE = 10;
+const WAVE = [0.13, 0.51, 0.81, 0.69, 0.11, 0.03, 0.03, 0.35, 0.1, 0.08, 0.31, 0.22, 0.59, 0.41, 0.58, 0.55, 0.27, 0.35, 0.36, 0.65, 0.21, 0.38, 0.2, 0.59, 0.51, 0.46, 0.46, 0.44, 0.38, 0.25, 0.66, 0.43, 0.38, 0.59, 0.72, 1.0, 0.53, 0.49, 0.4, 0.47, 0.41, 0.06, 0.05, 0.43, 0.56, 0.36, 0.38, 0.25, 0.36, 0.52, 0.36, 0.06, 0.41, 0.33, 0.19, 0.03];   // loudness of his recording
 const TAU = Math.PI * 2, { sin, cos, exp, sqrt, abs, max, min, PI, pow } = Math;
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const PETALS = [
@@ -537,7 +540,7 @@ function makeEnvelope(text, first) {
   return { env, letter, foot, flap, seal, add };
 }
 const envelopes = NOTES.map(([when], i) => {
-  const e = makeEnvelope(when), slot = new THREE.Group(), a = ((i % 5) + (i >= 5 ? 0.5 : 0)) * (TAU / 5);
+  const e = makeEnvelope(when), slot = new THREE.Group(), a = i < 5 ? i * (TAU / 5) : (i - 4.5) * (TAU / (NOTES.length - 5));
   slot.rotation.y = a; ring.add(slot); slot.add(e.env); e.env.position.set(0, i < 5 ? 2.02 : -1.6, reach);
   e.env.traverse((o) => (o.userData.i = i));
   if (seen.includes(i)) e.flap.rotation.x = -0.4;
@@ -587,6 +590,11 @@ function write([when, ...lines]) {
   let y = lay(`Open when ${when}`, "italic 58px Newsreader,Georgia,serif", 110, 190, 70) + 105;
   g.fillStyle = "#2b1a4a";
   for (const line of lines) { y = lay(line, `124px ${hand}`, 110, y, 146, true) + 42; beat += 0.35; }
+  if (when === NOTES[VOICE][0]) {                               // his voice, drawn as a line of ink
+    g.strokeStyle = "#c4162f"; g.lineWidth = 8; g.lineCap = "round"; g.beginPath();
+    WAVE.forEach((v, i) => { const x = 116 + i * 16.7, r = 4 + 62 * v; g.moveTo(x, 1185 - r); g.lineTo(x, 1185 + r); });
+    g.stroke(); ink(110, 932, 1112, 1258, 700);
+  }
   g.font = `112px ${hand}`; g.fillText("Marvelous", 110, 1590); ink(110, g.measureText("Marvelous").width, 1470, 1700, 700);
   // a small pen tulip beside the name
   g.strokeStyle = "#2b1a4a"; g.lineWidth = 6; g.lineCap = g.lineJoin = "round";
@@ -673,13 +681,13 @@ async function reveal(i) {
     await swing(foot, 0.6, 0);
     writing = !calm; if (calm) pen.value = 99;
   }
-  $("cap").hidden = i !== FLOWER; $("song").hidden = i !== SONG;
+  $("cap").hidden = i !== FLOWER; $("song").hidden = i !== SONG; $("voice").hidden = i !== VOICE;
   $("bar").classList.add("on"); $("shut").focus({ preventScroll: true });
   busy = false;
 }
 async function hide() {
   if (busy || open === null) return;
-  busy = true; writing = false;
+  busy = true; writing = false; voice.pause();
   const i = open, { env, letter, foot, flap, slot, y } = envelopes[i];
   $("bar").classList.remove("on");
   if (i === FLOWER) await tween(0.9, (k) => (near = 1 - k));
@@ -697,6 +705,15 @@ async function hide() {
   $("all").children[i].focus({ preventScroll: true });
   open = null; busy = false;
 }
+const voice = new Audio("voice.mp3"), talk = $("voice"); voice.preload = "none";
+talk.addEventListener("click", () => {
+  if (!voice.paused) return voice.pause();
+  talk.textContent = "Loading…";
+  voice.play().catch((e) => { if (e.name !== "AbortError") talk.textContent = "Tap to try again"; });
+});
+voice.addEventListener("playing", () => (talk.textContent = "Pause"));
+voice.addEventListener("pause", () => (talk.textContent = voice.ended ? "Hear it again" : "Keep listening"));
+voice.addEventListener("timeupdate", () => talk.style.setProperty("--done", `${(100 * voice.currentTime) / (voice.duration || 1)}%`));
 $("shut").addEventListener("click", hide);
 addEventListener("keydown", (e) => e.key === "Escape" && hide());
 
