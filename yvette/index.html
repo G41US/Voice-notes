@@ -68,10 +68,11 @@ const NOTES = [
   ["you want flowers"],
   ["you want to hear our song", "You said this song makes you think of me.", "So press play."],
   ["I’m not there", "Close your eyes and listen.", "I’m right here."],
+  ["it’s Christmas", "Merry Christmas, my love.", "We can’t be together today, but I’m thinking of you, and loving you very much."],
 ];
 
 const $ = (id) => document.getElementById(id);
-const FLOWER = 8, SONG = 9, VOICE = 10;
+const FLOWER = 8, SONG = 9, VOICE = 10, XMAS = 11;
 const WAVE = [0.13, 0.51, 0.81, 0.69, 0.11, 0.03, 0.03, 0.35, 0.1, 0.08, 0.31, 0.22, 0.59, 0.41, 0.58, 0.55, 0.27, 0.35, 0.36, 0.65, 0.21, 0.38, 0.2, 0.59, 0.51, 0.46, 0.46, 0.44, 0.38, 0.25, 0.66, 0.43, 0.38, 0.59, 0.72, 1.0, 0.53, 0.49, 0.4, 0.47, 0.41, 0.06, 0.05, 0.43, 0.56, 0.36, 0.38, 0.25, 0.36, 0.52, 0.36, 0.06, 0.41, 0.33, 0.19, 0.03];   // loudness of his recording
 const TAU = Math.PI * 2, { sin, cos, exp, sqrt, abs, max, min, PI, pow } = Math;
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -366,6 +367,18 @@ const specks = (n, size, color, place) => {
 const dust = specks(90, 0.07, 0xffd2b0, () => [between(-3, 3), between(-3.4, 3.4), between(-2.5, 3)]);
 const far = () => { const z = between(-14, -9); return [between(-0.85, 0.85) * -z, between(-0.62, 0.8) * -z, z]; };
 const stars = [specks(260, 0.15, 0xffffff, far), specks(120, 0.27, 0xffe9d2, far)];
+const snow = specks(420, 0.17, 0xffffff, () => [between(-4, 4), between(-4.6, 4.6), between(-4, 5)]);
+const flurry = specks(130, 0.06, 0xffffff, () => [between(-1.2, 1.2), between(-1.5, 1.5), between(-4.8, -2.6)]);
+for (const o of [snow, flurry]) { o.frustumCulled = false; o.visible = false; o.material.blending = THREE.NormalBlending; }
+const sift = (o, dt, top, speed) => {                       // each flake falls and starts again at the top
+  const p = o.geometry.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const y = p.getY(i) - dt * speed * (0.6 + 0.8 * ((i * 0.618) % 1));
+    p.setY(i, y < -top ? y + 2 * top : y); p.setX(i, p.getX(i) + dt * 0.12 * speed * sin(clock + i));
+  }
+  p.needsUpdate = true;
+};
+const isXmas = () => location.hash === "#christmas" || (new Date().getMonth() === 11 && new Date().getDate() === 25);
 const moon = new THREE.Sprite(new THREE.SpriteMaterial({ depthWrite: false, map: draw(256, 256, (g) => {
   const r = g.createRadialGradient(128, 128, 40, 128, 128, 128);
   r.addColorStop(0, "rgba(255,236,214,.55)"); r.addColorStop(1, "rgba(255,220,210,0)"); g.fillStyle = r; g.fillRect(0, 0, 256, 256);
@@ -385,7 +398,7 @@ const MOODS = {
 function setMood() {
   const h = new Date().getHours(), ask = location.hash.slice(1);
   const name = MOODS[ask] ? ask : h >= 5 && h < 11 ? "morning" : h >= 11 && h < 17 ? "day" : h >= 17 && h < 21 ? "evening" : "night", m = MOODS[name];
-  document.documentElement.dataset.mood = name; $("hello").textContent = m.hello;
+  document.documentElement.dataset.mood = name; $("hello").textContent = isXmas() ? "Merry Christmas, my princess." : m.hello;
   key.color.set(m.key); key.intensity = m.power; sky.color.set(m.sky); sky.groundColor.set(m.ground); sky.intensity = m.fill;
   rim.color.set(m.rim); glow.material.opacity = m.glow; halo.material.opacity = 0.22 * m.glow;
   for (const o of [...stars, moon]) o.visible = !!m.night;
@@ -540,8 +553,9 @@ function makeEnvelope(text, first) {
   return { env, letter, foot, flap, seal, add };
 }
 const envelopes = NOTES.map(([when], i) => {
-  const e = makeEnvelope(when), slot = new THREE.Group(), a = i < 5 ? i * (TAU / 5) : (i - 4.5) * (TAU / (NOTES.length - 5));
-  slot.rotation.y = a; ring.add(slot); slot.add(e.env); e.env.position.set(0, i < 5 ? 2.02 : -1.6, reach);
+  const e = makeEnvelope(when), slot = new THREE.Group(), high = i < 5 || i === XMAS,
+    a = (high ? (i + 1) % NOTES.length : i - 4.5) * (TAU / 6);          // Christmas faces her first
+  slot.rotation.y = a; ring.add(slot); slot.add(e.env); e.env.position.set(0, high ? 2.02 : -1.6, reach);
   e.env.traverse((o) => (o.userData.i = i));
   if (seen.includes(i)) e.flap.rotation.x = -0.4;
   return { ...e, slot, a, y: e.env.position.y };
@@ -589,16 +603,17 @@ function write([when, ...lines]) {
   g.fillStyle = "#96525f";
   let y = lay(`Open when ${when}`, "italic 58px Newsreader,Georgia,serif", 110, 190, 70) + 105;
   g.fillStyle = "#2b1a4a";
-  for (const line of lines) { y = lay(line, `124px ${hand}`, 110, y, 146, true) + 42; beat += 0.35; }
+  const long = lines.join("").length > 75;
+  for (const line of lines) { y = lay(line, `${long ? 102 : 124}px ${hand}`, 110, y, long ? 122 : 146, true) + 42; beat += 0.35; }
   if (when === NOTES[VOICE][0]) {                               // his voice, drawn as a line of ink
     g.strokeStyle = "#c4162f"; g.lineWidth = 8; g.lineCap = "round"; g.beginPath();
     WAVE.forEach((v, i) => { const x = 116 + i * 16.7, r = 4 + 62 * v; g.moveTo(x, 1185 - r); g.lineTo(x, 1185 + r); });
     g.stroke(); ink(110, 932, 1112, 1258, 700);
   }
   g.font = `112px ${hand}`; g.fillText("Marvelous", 110, 1590); ink(110, g.measureText("Marvelous").width, 1470, 1700, 700);
-  // a small pen tulip beside the name
+  // a small pen drawing beside the name: a tulip, or a tree at Christmas
   g.strokeStyle = "#2b1a4a"; g.lineWidth = 6; g.lineCap = g.lineJoin = "round";
-  g.stroke(new Path2D("M905 1650C930 1560 915 1500 922 1440M922 1440C860 1440 842 1370 868 1300C890 1330 900 1345 905 1362C912 1330 925 1300 940 1282C950 1310 958 1338 960 1362C970 1340 985 1322 1003 1308C1016 1375 985 1438 922 1440M916 1580C880 1520 846 1500 818 1492C826 1550 860 1585 912 1600M920 1560C950 1505 985 1485 1016 1482C1006 1535 975 1570 918 1582"));
+  g.stroke(new Path2D(when === NOTES[XMAS][0] ? "M920 1278L928 1300L951 1301L933 1316L940 1339L920 1325L900 1339L907 1316L889 1301L912 1300ZM920 1340C900 1382 878 1408 852 1428C876 1432 890 1428 902 1424C880 1466 852 1494 822 1514C850 1520 872 1514 888 1508C868 1548 838 1574 806 1592C880 1612 962 1612 1036 1592C1004 1574 974 1548 954 1508C970 1514 992 1520 1020 1514C990 1494 962 1466 940 1424C952 1428 966 1432 990 1428C964 1408 940 1382 920 1340M900 1606L900 1650L942 1650L942 1606" : "M905 1650C930 1560 915 1500 922 1440M922 1440C860 1440 842 1370 868 1300C890 1330 900 1345 905 1362C912 1330 925 1300 940 1282C950 1310 958 1338 960 1362C970 1340 985 1322 1003 1308C1016 1375 985 1438 922 1440M916 1580C880 1520 846 1500 818 1492C826 1550 860 1585 912 1600M920 1560C950 1505 985 1485 1016 1482C1006 1535 975 1570 918 1582"));
   ink(800, 240, 1270, 1665, 260);
   for (let i = 0; i < LINES; i++) { const q = done[i] || [2, 2, 0, 1, 0, 0]; rows.value[i].set(q[0], q[1], q[2], q[3]); beats.value[i].set(q[4], q[5]); }
   writeFor = beat; pen.value = 0;
@@ -622,7 +637,7 @@ const glide = (o, seconds, to) => {
 };
 const swing = (o, seconds, to) => { const from = o.rotation.x; return tween(seconds, (k) => (o.rotation.x = from + (to - from) * k)); };
 const veil = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshBasicMaterial({ color: 0x1c020c, transparent: true, opacity: 0, depthWrite: false }));
-veil.visible = false; veil.position.z = -5; camera.add(veil); scene.add(camera);
+veil.visible = false; veil.position.z = -5; camera.add(veil, flurry); scene.add(camera);
 const shade = (to) => { const from = veil.material.opacity; veil.visible = true; return tween(0.7, (k) => { veil.material.opacity = from + (to - from) * k; veil.visible = veil.material.opacity > 0.01; }); };
 const view = (d) => { const h = 2 * d * Math.tan((camera.fov * PI) / 360); return [h * camera.aspect, h]; };
 const ahead = (x, y, d) => new THREE.Vector3(x, y, -d).applyMatrix4(camera.matrixWorld);
@@ -796,9 +811,12 @@ function step(dt) {
     if (hold === 1 || (calm && press)) unseal();
   }
   stars.forEach((o, i) => (o.material.opacity = calm ? 0.9 : 0.72 + 0.28 * sin(clock * (1.1 + i) + i * 2)));
-  dust.position.y = 0.25 * sin(clock * 0.3); dust.rotation.y = clock * 0.04; dust.visible = begun; glow.visible = halo.visible = begun;
+  dust.position.y = 0.25 * sin(clock * 0.3); dust.rotation.y = clock * 0.04; dust.visible = begun; snow.visible = begun && isXmas(); flurry.visible = open === XMAS;
+  if (snow.visible) sift(snow, dt, 4.6, 0.5);
+  if (flurry.visible) sift(flurry, dt, 1.5, 0.22);
+  glow.visible = halo.visible = begun;
   if (target !== null) { spin += (target - spin) * min(1, dt * 6 + (calm ? 1 : 0)); if (abs(target - spin) < 0.002) target = null; }
-  else if (!press && open === null) { spin += speed * dt; speed *= exp(-2.2 * dt); if (!calm && abs(speed) < 0.12) spin += 0.1 * dt; }
+  else if (!press && open === null) { spin += speed * dt; speed *= exp(-2.2 * dt); if (!calm && clock > bloomAt + 9 && abs(speed) < 0.12) spin += 0.1 * dt; }
   ring.rotation.y = spin; vase.rotation.y = 0.25 * clock + spin * 0.3;
   tilt += ((open === null ? tiltTo : tilt) - tilt) * min(1, dt * 3);
   envelopes.forEach(({ env, slot, y }, i) => { if (landed && env.parent === slot && open !== i) env.position.y = y + (calm ? 0 : 0.045 * sin(clock * 1.1 + i * 1.7)); });

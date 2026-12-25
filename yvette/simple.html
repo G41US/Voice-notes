@@ -32,11 +32,11 @@ header p{margin:14px 0 30px;max-width:30em}
 .env.wide{grid-column:1/-1;aspect-ratio:auto;height:170px}
 .wide b{font-size:22px}
 #song audio{display:block;width:100%}
-@media(min-width:680px){.env.wide{grid-column:span 2}.env.wide:last-child{grid-column:1/-1}}
+@media(min-width:680px){.env.wide{grid-column:span 2}}
 footer{margin-top:34px;font-style:italic}
 </style>
 <main>
-<header><h1>Yvette</h1><p>Eleven envelopes, all yours. Open each one when you need it. Or all of them tonight, I know you.</p></header>
+<header><h1>Yvette</h1><p>Twelve envelopes, all yours. Open each one when you need it. Or all of them tonight, I know you.</p></header>
 <div id="all"></div>
 <footer>Always, Marvelous</footer>
 </main>
@@ -81,6 +81,7 @@ const NOTES = [
   ["you want flowers"],
   ["you want to hear our song", "You said this song makes you think of me.", "So press play."],
   ["I’m not there", "Close your eyes and listen.", "I’m right here."],
+  ["it’s Christmas", "Merry Christmas, my love.", "We can’t be together today, but I’m thinking of you, and loving you very much."],
 ];
 const $ = (id) => document.getElementById(id);
 let seen = [];
