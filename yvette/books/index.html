@@ -155,13 +155,13 @@ $("room").addEventListener("click", (e) => {
   const spot = e.target.closest(".book");
   if (!spot) return;
   from = spot;
-  const i = +spot.dataset.i, b = books[i], [title, author, , extra = {}] = b, q = encodeURIComponent(`${title} ${author || ""}`.trim());
+  const i = +spot.dataset.i, b = books[i], [title, author, , extra = {}] = b;
   $("owner").textContent = extra.plate || "This book belongs to";
   $("title").textContent = extra.more || title;
   $("by").textContent = author || ""; $("note").textContent = extra.note || "";
   $("by").hidden = !author; $("note").hidden = !extra.note;
-  $("acts").innerHTML = (extra.read ? `<button type="button" id="read">Read the whole book</button>` : `<a href="https://www.google.com/books?q=${q}" target="_blank" rel="noopener">Look inside</a>`)
-    + `<a class="soft" href="https://wa.me/?text=${encodeURIComponent(`Can we talk about “${title}”?`)}" target="_blank" rel="noopener">Tell me about it</a>`;
+  $("acts").innerHTML = (extra.read ? `<button type="button" id="read">Read the whole book</button>` : "")
+    + `<a class="${extra.read ? "soft" : ""}" href="https://wa.me/?text=${encodeURIComponent(`Can we talk about “${title}”?`)}" target="_blank" rel="noopener">Tell me about it</a>`;
   $("lid").innerHTML = face(b, i, 2.5, true) + `<span class="in-side"></span>`;
   $("held").classList.remove("lift", "open"); $("openit").hidden = false; $("held").showModal(); $("held").scrollTop = 0; $("openit").focus({ preventScroll: true });
   void $("held").offsetWidth; $("held").classList.add("lift");
