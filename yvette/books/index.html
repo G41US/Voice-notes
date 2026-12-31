@@ -91,47 +91,47 @@ article h3{font:400 1.7em/1.12 Gloock,Georgia,serif;margin:0 0 1em}article p{mar
 <article id="text"></article><div id="more"><button id="prev" type="button">Back</button><button id="next" type="button">Next chapter</button></div>
 </dialog>
 <script>
-// title, author, cover (Open Library id, ISBN starting 978, Goodreads picture "gr/…", or a full address), and optionally {note, more, read}
+// title, author, cover ("amz/" + book code, Goodreads picture "gr/…", or a full address), and optionally {note, more, read}
 const SHELVES = [
   ["The one you couldn’t find", [
-    ["I Who Have Never Known Men", "Jacqueline Harpman", "9781945492600", { plate: "This one is waiting for" }],
+    ["I Who Have Never Known Men", "Jacqueline Harpman", "gr/1649947133i/60811826", { plate: "This one is waiting for" }],
   ]],
   ["Close to home", [
-    ["Chronicles from the Land of the Happiest People on Earth", "Wole Soyinka", 13573213],
-    ["Dream Count", "Chimamanda Ngozi Adichie", "9780593802724"],
+    ["Chronicles from the Land of the Happiest People on Earth", "Wole Soyinka", "amz/1526638258"],
+    ["Dream Count", "Chimamanda Ngozi Adichie", "https://covers.openlibrary.org/b/isbn/9780593802724.jpg"],
     ["Bottom Belle", "Camaa Pearl", "gr/1665855091i/61846232"], ["Adanna", "Adesuwa O’man Nwokedi", "gr/1615011850i/57323382"],
-    ["Broken", "Fatima Bala", "https://masobebooks.com/ng/wp-content/uploads/2024/05/Broken.png"], ["If These Eyes Could Talk", "Cynthia Osajibenedict", "https://m.media-amazon.com/images/P/B0F74WFT13.01._SCRM_.jpg"],
-    ["Amongst a Thousand Stars", "Rosemary Okafor", "gr/1708150608i/205495127"], ["Roommates", "Ola Tundun", "https://images.squarespace-cdn.com/content/v1/652feaaa5831915fd1470577/d352db7c-4abc-4841-b3dc-0e20f9f6d56f/roommates-bc_orig.jpeg", { more: "The Roommates series" }],
-    ["Valentine", "Kiru Taye", "https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/39/03/b4/3903b4ff-5332-056f-f190-15790113ec57/9781465785428.jpg/600x900bb.jpg", { more: "The Challenge series" }],
+    ["Broken", "Fatima Bala", "https://masobebooks.com/ng/wp-content/uploads/2024/05/Broken.png"], ["If These Eyes Could Talk", "Cynthia Osajibenedict", "amz/B0F74WFT13"],
+    ["Amongst a Thousand Stars", "Rosemary Okafor", "gr/1708150608i/205495127"], ["Roommates", "Ola Tundun", "https://masobebooks.com/ng/wp-content/uploads/2024/12/2D_web-2.png", { more: "The Roommates series" }],
+    ["Valentine", "Kiru Taye", "https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/39/03/b4/3903b4ff-5332-056f-f190-15790113ec57/9781465785428.jpg/900x1350bb.jpg", { more: "The Challenge series" }],
   ]],
   ["For the hopeless romantic", [
-    ["Only for the Week", "Natasha Bishop", "gr/1725488595i/217587326"], ["Long Shot", "Kennedy Ryan", 10467291], ["12:01", "Bella Jay", "gr/1697381644i/199777698"],
-    ["Hear My Heart", "Tay Mo’Nae", "gr/1744523004i/231336795"], ["Twisted Love", "Ana Huang", 12940491, { more: "The Twisted series" }], ["The Fine Print", "Lauren Asher", 14319054],
-    ["Regretting You", "Colleen Hoover", 8581190], ["Things I Wanted to Say", "Monica Murphy", 15287759], ["If He Had Been with Me", "Laura Nowlin", 14339089],
-    ["To the Man I Loved Too Much", "Gabrielle G.", "9781777488208"], ["Maybe for the Summer", "Aubreé Pynn", "gr/1725387599i/218443095"], 
+    ["Only for the Week", "Natasha Bishop", "amz/1638932727"], ["Long Shot", "Kennedy Ryan", "amz/1732144303"], ["12:01", "Bella Jay", "gr/1697381644i/199777698"],
+    ["Hear My Heart", "Tay Mo’Nae", "amz/B0F4P4S3FT"], ["Twisted Love", "Ana Huang", "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/aa/1a/82/aa1a8227-670d-21f0-1422-4b64454856fe/9780349434261.jpg/900x1350bb.jpg", { more: "The Twisted series" }], ["The Fine Print", "Lauren Asher", "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/65/11/4b/65114bf5-b98d-20a5-c515-26b49e1edd00/9780349433431.jpg/900x1350bb.jpg"],
+    ["Regretting You", "Colleen Hoover", "amz/1662535643"], ["Things I Wanted to Say", "Monica Murphy", "amz/B08YQWMH7Q"], ["If He Had Been with Me", "Laura Nowlin", "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/05/ed/1f/05ed1fd3-2186-b38b-7f48-20ae0e4d1839/9781402277832.jpg/900x1350bb.jpg"],
+    ["To the Man I Loved Too Much", "Gabrielle G.", "gr/1618369645i/57734504"], ["Maybe for the Summer", "Aubreé Pynn", "amz/B0DFYV2KDP"], 
      ["Icebreaker", "Hannah Grace", "gr/1659045816i/61767292", { more: "The UCMH series" }],
     ["Goal", "Alexandria House", "gr/1672063937i/75309794"],
   ]],
   ["Not before bed", [
-    ["The Housemaid", "Freida McFadden", 15105883, { more: "The Housemaid series" }], ["Gone Girl", "Gillian Flynn", "9780307588371"], ["Elevator Pitch", "Linwood Barclay", 8785571],
+    ["The Housemaid", "Freida McFadden", "amz/B09TWSRMCB", { more: "The Housemaid series" }], ["Gone Girl", "Gillian Flynn", "amz/030758836X"], ["Elevator Pitch", "Linwood Barclay", "amz/0062678280"],
   ]],
   ["Other worlds", [
-    ["A Court of Thorns and Roses", "Sarah J. Maas", "9781635575569"], ["A Court of Mist and Fury", "Sarah J. Maas", "9781635575583"], ["Fourth Wing", "Rebecca Yarros", 14407898],
-    ["Blood Like Magic", "Liselle Sambury", 10838974], ["Red Rising", "Pierce Brown", "9780345539786"], ["Dark Matter", "Blake Crouch", 7436634], ["Project Hail Mary", "Andy Weir", 11200092],
+    ["A Court of Thorns and Roses", "Sarah J. Maas", "amz/1635575567"], ["A Court of Mist and Fury", "Sarah J. Maas", "amz/1635575583"], ["Fourth Wing", "Rebecca Yarros", "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/a7/eb/7a/a7eb7abe-cd2d-267b-fbdb-5cb1d62cd26d/9781649374080.jpg/900x1350bb.jpg"],
+    ["Blood Like Magic", "Liselle Sambury", "https://is1-ssl.mzstatic.com/image/thumb/Publication124/v4/4d/88/11/4d88114d-35d4-72f7-928e-af9611ff8d22/9781534465305.jpg/900x1350bb.jpg"], ["Red Rising", "Pierce Brown", "amz/0345539788"], ["Dark Matter", "Blake Crouch", "gr/1472119680i/27833670"], ["Project Hail Mary", "Andy Weir", "amz/1529100623"],
   ]],
   ["The ones that stay with you", [
-    ["The Wondrous and Tragic Life of Ivan and Ivana", "Maryse Condé", 10119246], ["Small Boat", "Vincent Delecroix", "gr/1741272009i/228394781"], ["Nobody’s Boy", "Hector Malot", "gr/1698825388i/133290511", { read: true }],
+    ["The Wondrous and Tragic Life of Ivan and Ivana", "Maryse Condé", "gr/1588602301i/53329196"], ["Small Boat", "Vincent Delecroix", "gr/1741272009i/228394781"], ["Nobody’s Boy", "Hector Malot", "gr/1698825388i/133290511", { read: true }],
   ]],
   ["For that big brain", [
-    ["Atomic Habits", "James Clear", 12539702], ["The Order of Time", "Carlo Rovelli", "9780241292525"], ["Life as No One Knows It", "Sara Imari Walker", 15121306],
+    ["Atomic Habits", "James Clear", "amz/1804222135"], ["The Order of Time", "Carlo Rovelli", "amz/0241292522"], ["Life as No One Knows It", "Sara Imari Walker", "https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/aa/b6/d2/aab6d2fb-99bf-3c79-7cd0-74fa28898193/9780593191910.d.jpg/900x1350bb.jpg"],
   ]],
 ];
 const INKS = [["#a3324f", "#5a0f28"], ["#2f6d5c", "#143a31"], ["#c26a2b", "#7a3210"], ["#3b4f91", "#1b2450"], ["#7a4a8f", "#3a1c4a"], ["#b98a1f", "#6d4a08"]];
 const $ = (id) => document.getElementById(id), books = SHELVES.flatMap(([, list]) => list);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`);
-const art = (cover, big) => String(cover).startsWith("https:") ? cover : String(cover).startsWith("gr/")
-  ? `https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/${cover.slice(3)}._SY${big ? 700 : 300}_.jpg`
-  : `https://covers.openlibrary.org/b/${String(cover).startsWith("978") ? "isbn" : "id"}/${cover}-${big ? "L" : "M"}.jpg?default=false`;
+const art = (cover, big) => cover.startsWith("amz/") ? `https://m.media-amazon.com/images/P/${cover.slice(4)}.01._SX${big ? 1000 : 360}_SCRM_.jpg`
+  : cover.startsWith("gr/") ? `https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/${cover.slice(3)}._SY${big ? 1400 : 500}_.jpg`
+  : big ? cover : cover.replace("/900x1350bb", "/360x540bb").replace(/(isbn\/\d+)\.jpg/, "$1-L.jpg");
 const pic = (src, lazy) => `<img src="${src}" alt="" ${lazy ? 'loading="lazy"' : ""} referrerpolicy="no-referrer" onload="this.classList.add('in')" onerror="this.remove()">`;
 const face = (b, i, scale, big) => {
   const [title, author = "", cover] = b, [a, z] = INKS[i % INKS.length], word = Math.max(...title.split(" ").map((w) => w.length));
