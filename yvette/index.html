@@ -5,9 +5,10 @@
 <title>Open when, for Yvette</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=La+Belle+Aurore&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="preload" href="marvelous.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Marvelous;src:url(marvelous.woff2) format("woff2");size-adjust:118%;font-display:block}   /* his own handwriting */
+:root{font-synthesis:none}
 :root{--c1:#7a1c33;--c2:#430a1e;--c3:#260410;--title:#fffaf4;--soft:#f7d6d4}
 :root[data-mood=morning]{--c1:#ffe3c9;--c2:#f3aa9f;--c3:#c9647a;--title:#4a0b22;--soft:#4a0b22}
 :root[data-mood=day]{--c1:#fff0ea;--c2:#f2b3bb;--c3:#d6738c;--title:#4a0b22;--soft:#4a0b22}
@@ -16,11 +17,11 @@
 :root{color-scheme:dark;--wine:#2c0515;--blush:#f7d6d4;--red:#c4162f;--paper:#fffaf4}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(ellipse 95% 62% at 50% 52%,var(--c1),var(--c2) 58%,var(--c3));color:var(--soft);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font:18px/1.45 Newsreader,Georgia,serif;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:radial-gradient(ellipse 95% 62% at 50% 52%,var(--c1),var(--c2) 58%,var(--c3));color:var(--soft);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font:18px/1.45 Marvelous,cursive;overflow:hidden;overscroll-behavior:none}
 #scene{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity 1.2s}
 #scene.on{opacity:1}#scene.drag{cursor:grabbing}
 header{position:fixed;inset:0 0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 0;text-align:center;pointer-events:none;transition:opacity .5s}
-h1{margin:0;font:400 clamp(38px,min(11vw,8svh),64px)/1 Gloock,Georgia,serif;color:var(--title)}
+h1{margin:0;font:400 clamp(38px,min(11vw,8svh),64px)/1 Marvelous,cursive;color:var(--title)}
 header p{margin:6px 0 0;font-style:italic}
 #hint{position:fixed;inset:auto 0 max(14px,env(safe-area-inset-bottom));margin:0;text-align:center;font-style:italic;pointer-events:none;transition:opacity .5s}
 .reading header,.reading #hint,.sealed header{opacity:0}
@@ -30,7 +31,7 @@ header p{margin:6px 0 0;font-style:italic}
 #all{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #bar{position:fixed;inset:auto 0 max(22px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:12px;padding:0 16px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 #bar.on{opacity:1;visibility:visible}
-#bar p{margin:0;font:400 28px/1.2 Gloock,Georgia,serif;color:var(--title);text-align:center}
+#bar p{margin:0;font:400 28px/1.2 Marvelous,cursive;color:var(--title);text-align:center}
 #bar a,#bar button{font:inherit;min-height:50px;line-height:50px;padding:0 32px;border:0;border-radius:25px;background:var(--red);color:#fff;text-decoration:none;cursor:pointer}
 #bar a{background:var(--paper);color:#3a081c}
 #bar #voice{min-width:178px;color:#3a081c;background:linear-gradient(90deg,#f0a9b4 var(--done,0%),var(--paper) var(--done,0%))}
@@ -433,7 +434,7 @@ function fall(t) {
 }
 
 // ---------- envelopes ----------
-await Promise.race([Promise.all([document.fonts.load("40px Gloock"), document.fonts.load("500 40px Newsreader"), document.fonts.load("italic 40px Newsreader"), document.fonts.load("40px 'La Belle Aurore'")]), new Promise((r) => setTimeout(r, 3500))]);
+await Promise.race([document.fonts.load("40px Marvelous").catch(() => {}), new Promise((r) => setTimeout(r, 3500))]);
 const EW = 1.62, EH = 1.2, LW = 1.44, LH = 1.08;
 const w2 = EW / 2, h2 = EH / 2, TIP = -0.06, THICK = 0.007;
 const card = (path) => {                                    // a cut sheet with real thickness and soft edges
@@ -468,7 +469,7 @@ const backSkin = paperSkin(draw(512, 380, (g, w, h) => {
   for (let x = -h; x < w; x += 26) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + h, h); g.stroke(); }
 }));
 const outSkin = paperSkin(draw(512, 380, (g, w, h) => { g.fillStyle = "#f3cbca"; g.fillRect(0, 0, w, h); fibres(g, w, h);
-  g.fillStyle = "#3a081c"; g.font = "112px 'La Belle Aurore',cursive"; g.textAlign = "center"; g.fillText("Yvette", w / 2, h * 0.62);
+  g.fillStyle = "#3a081c"; g.font = "112px Marvelous,cursive"; g.textAlign = "center"; g.fillText("Yvette", w / 2, h * 0.62);
 }));
 const flapSkin = paperSkin(draw(512, 380, (g, w, h) => {
   const r = g.createLinearGradient(0, 0, 0, h * 0.6);
@@ -481,12 +482,13 @@ const pocketSkin = (text, first) => paperSkin(draw(810, 600, (g, w, h) => {
   g.beginPath(); g.moveTo(0, 8); g.lineTo(w / 2, h * 0.565); g.lineTo(w, 8); g.stroke(); g.filter = "none";
   fibres(g, w, h);
   g.fillStyle = "#3a081c"; g.textAlign = "center";
-  if (first) { g.font = "118px Gloock,Georgia,serif"; g.fillText(text, w / 2, h * 0.9); return; }
-  g.font = "500 68px Newsreader,Georgia,serif";
-  g.fillText("Open when", w / 2, h * 0.795);
-  let size = 68;
-  do g.font = `500 ${size--}px Newsreader,Georgia,serif`; while (g.measureText(text).width > w - 60);
-  g.fillText(text, w / 2, h * 0.92);
+  if (first) { g.font = "118px Marvelous,cursive"; g.fillText(text, w / 2, h * 0.9); return; }
+  g.strokeStyle = g.fillStyle; g.lineWidth = 3; g.lineJoin = "round";      // press harder, so it reads from across the ring
+  g.font = "76px Marvelous,cursive";
+  g.fillText("Open when", w / 2, h * 0.795); g.strokeText("Open when", w / 2, h * 0.795);
+  let size = 76;
+  do g.font = `${size--}px Marvelous,cursive`; while (g.measureText(text).width > w - 60);
+  g.fillText(text, w / 2, h * 0.93); g.strokeText(text, w / 2, h * 0.93);
 }));
 const waxShape = new THREE.ExtrudeGeometry(new THREE.Shape(Array.from({ length: 48 }, (_, i) => {
   const a = (i / 48) * TAU, r = 0.142 + 0.007 * sin(3 * a + 1) + 0.005 * sin(7 * a);
@@ -497,13 +499,13 @@ const pressed = draw(256, 256, (g) => {
   g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 256); g.filter = "blur(2.5px)";
   g.lineWidth = 11; g.strokeStyle = "#222"; g.beginPath(); g.arc(128, 128, 108, 0, TAU); g.stroke();
   g.lineWidth = 4; g.beginPath(); g.arc(128, 128, 92, 0, TAU); g.stroke();
-  g.font = "140px Gloock,Georgia,serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#000"; g.fillText("Y", 128, 136);
+  g.font = "140px Marvelous,cursive"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#000"; g.fillText("Y", 128, 136);
 });
 pressed.colorSpace = THREE.NoColorSpace;
 const stamp = new THREE.MeshPhysicalMaterial({ roughness: 0.4, clearcoat: 0.25, clearcoatRoughness: 0.4, envMapIntensity: 1.3, bumpMap: pressed, bumpScale: 7, map: draw(256, 256, (g) => {
   g.fillStyle = "#b3102a"; g.fillRect(0, 0, 256, 256);
   g.lineWidth = 9; g.strokeStyle = "#830a1d"; g.beginPath(); g.arc(128, 128, 108, 0, TAU); g.stroke();
-  g.font = "140px Gloock,Georgia,serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#7a081a"; g.fillText("Y", 128, 136);
+  g.font = "140px Marvelous,cursive"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#7a081a"; g.fillText("Y", 128, 136);
 }) });
 const stampShape = new THREE.CircleGeometry(0.118, 40);
 
@@ -585,7 +587,7 @@ scene.add(hero.env);
 // ---------- the letter ----------
 let writeFor = 0;
 function write([when, ...lines]) {
-  const g = letterCanvas.getContext("2d"), w = 1152, h = 1728, hand = "'La Belle Aurore',cursive", done = [];
+  const g = letterCanvas.getContext("2d"), w = 1152, h = 1728, hand = "Marvelous,cursive", done = [];
   let beat = 0;
   const ink = (x, width, top, bottom, speed) => {              // remember where the pen goes, and when
     done.push([top / h, bottom / h, x / w, width / w, beat, beat + width / speed]); beat += width / speed + 0.13;
@@ -603,9 +605,9 @@ function write([when, ...lines]) {
     return y;
   };
   g.fillStyle = "#96525f";
-  let y = lay(`Open when ${when}`, "italic 58px Newsreader,Georgia,serif", 110, 190, 70) + 105;
+  let y = lay(`Open when ${when}`, "58px Marvelous,cursive", 110, 190, 70) + 105;
   g.fillStyle = "#2b1a4a";
-  const length = lines.join("").length, [size, step] = length > 160 ? [78, 92] : length > 75 ? [102, 122] : [124, 146];
+  const length = lines.join("").length, [size, step] = length > 160 ? [64, 82] : length > 75 ? [90, 118] : [108, 140];
   for (const line of lines) { y = lay(line, `${size}px ${hand}`, 110, y, step, true) + 42; beat += 0.35; }
   if (when === NOTES[VOICE][0]) {                               // his voice, drawn as a line of ink
     g.strokeStyle = "#c4162f"; g.lineWidth = 8; g.lineCap = "round"; g.beginPath();

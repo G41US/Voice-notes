@@ -6,18 +6,20 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=La+Belle+Aurore&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <style>
+@font-face{font-family:Marvelous;src:url(../marvelous.woff2) format("woff2");size-adjust:118%;font-display:block}   /* his own handwriting */
+:root{font-synthesis:none}
 :root{color-scheme:dark;--wall:#3a081c;--paper:#fffaf4;--ink:#3a081c;--blush:#f7d6d4;--red:#c4162f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(ellipse 120% 620px at 50% 0,#8a2c3f,transparent 75%),var(--wall);color:var(--blush);font:18px/1.45 Newsreader,Georgia,serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(ellipse 120% 620px at 50% 0,#8a2c3f,transparent 75%),var(--wall);color:var(--blush);font:18px/1.45 Marvelous,cursive;overflow-x:clip}
 button,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #fff;outline-offset:4px}
 main{max-width:1080px;margin:auto;padding:max(30px,env(safe-area-inset-top)) 0 60px}
 header{padding:0 20px 8px;text-align:center}
-h1{margin:0;font:400 clamp(38px,10vw,66px)/1.02 Gloock,Georgia,serif;color:var(--paper)}
+h1{margin:0;font:400 clamp(38px,10vw,66px)/1.02 Marvelous,cursive;color:var(--paper)}
 header p{margin:10px 0 0;text-wrap:balance;font-style:italic}
-h2{margin:0;padding:34px 22px 0;font:400 30px/1.1 "La Belle Aurore",cursive;color:var(--paper)}
+h2{margin:0;padding:34px 22px 0;font:400 30px/1.1 Marvelous,cursive;color:var(--paper)}
 
 /* one plank under every row of books, however many fit */
 .shelf{--w:clamp(88px,26vw,128px);--row:calc(var(--w)*1.5 + 52px);display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--w) + 12px),1fr));grid-auto-rows:var(--row);padding:0 12px;
@@ -35,8 +37,8 @@ background:linear-gradient(#0000 calc(100% - 26px),#d79a62 calc(100% - 26px),#b9
 .face b::after{content:"";display:block;width:28%;height:2px;margin:10% auto 0;background:#ffffffa6}
 .face small{font-size:max(10px,calc(var(--fs)*.62px));line-height:1.2}
 .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .4s}.face img.in{opacity:1}
-footer a{display:table;margin:22px auto 0;padding:0 28px;border-radius:25px;background:var(--red);color:#fff;font:18px/50px Newsreader,Georgia,serif;text-decoration:none}
-footer{padding:44px 20px 0;text-align:center;font:26px "La Belle Aurore",cursive;color:var(--paper)}
+footer a{display:table;margin:22px auto 0;padding:0 28px;border-radius:25px;background:var(--red);color:#fff;font:18px/50px Marvelous,cursive;text-decoration:none}
+footer{padding:44px 20px 0;text-align:center;font:26px Marvelous,cursive;color:var(--paper)}
 
 /* a book in her hands */
 dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#1c020ce6;color:var(--ink);overflow:hidden auto}
@@ -45,10 +47,10 @@ dialog::backdrop{background:#0000}
 #tome{--w:min(78vw,340px,calc((100svh - 190px)/1.5));position:relative;width:var(--w);min-height:calc(var(--w)*1.5);perspective:1500px}
 #leaf{min-height:calc(var(--w)*1.5);background:linear-gradient(90deg,#d8c6b0,var(--paper) 9%);border-radius:2px 6px 6px 2px;box-shadow:5px 5px 0 -1px #e9dcc8,9px 9px 0 -2px #d5c4ab,0 24px 50px #000a;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 24px 22px}
 #plate{border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;padding:12px 18px 8px;margin:2px 0 22px;font-size:15px;font-style:italic}
-#plate b{display:block;font:400 38px/1 "La Belle Aurore",cursive;font-style:normal;padding-top:8px}
-#leaf h3{margin:0;font:400 26px/1.12 Gloock,Georgia,serif;text-wrap:balance}
+#plate b{display:block;font:400 38px/1 Marvelous,cursive;font-style:normal;padding-top:8px}
+#leaf h3{margin:0;font:400 26px/1.12 Marvelous,cursive;text-wrap:balance}
 #by{margin:8px 0 0;font-style:italic}
-#note{margin:18px 0 0;font:27px/1.25 "La Belle Aurore",cursive;color:#2b1a4a}
+#note{margin:18px 0 0;font:27px/1.25 Marvelous,cursive;color:#2b1a4a}
 #acts{display:grid;gap:10px;width:100%;margin-top:auto;padding-top:22px}
 #acts a,#acts button{display:block;min-height:48px;line-height:48px;border:0;border-radius:24px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:17px}
 #acts .soft{background:none;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
@@ -70,6 +72,7 @@ dialog::backdrop{background:#0000}
 #bar select{flex:1;min-height:44px;border:0;border-radius:10px;background:#3a081c12;color:var(--ink);padding:0 10px;font-size:16px}
 #bar button{border:0;min-width:44px;min-height:44px;border-radius:10px;background:#3a081c12;color:var(--ink)}
 article{max-width:36em;margin:auto;padding:26px 22px 30px;font-size:var(--size,19px);line-height:1.6}
+article{font-family:Newsreader,Georgia,serif}   /* a whole novel stays in print */
 article h3{font:400 1.7em/1.12 Gloock,Georgia,serif;margin:0 0 1em}article p{margin:0 0 .9em}
 #more{display:flex;justify-content:center;gap:10px;padding:0 16px max(40px,env(safe-area-inset-bottom))}
 #more button{border:0;min-height:50px;padding:0 26px;border-radius:25px;background:var(--ink);color:var(--paper)}
