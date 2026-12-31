@@ -31,12 +31,13 @@ header p{margin:14px 0 30px;max-width:30em}
 .env.seen .seal{background:none;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
 .env.wide{grid-column:1/-1;aspect-ratio:auto;height:170px}
 .wide b{font-size:22px}
+.env.wide:last-child{grid-column:1/-1}
 #song audio{display:block;width:100%}
 @media(min-width:680px){.env.wide{grid-column:span 2}}
 footer{margin-top:34px;font-style:italic}
 </style>
 <main>
-<header><h1>Yvette</h1><p>Twelve envelopes, all yours. Open each one when you need it. Or all of them tonight, I know you.</p></header>
+<header><h1>Yvette</h1><p>Thirteen envelopes, all yours. Open each one when you need it. Or all of them tonight, I know you.</p></header>
 <div id="all"></div>
 <footer>Always, Marvelous</footer>
 </main>
@@ -82,6 +83,7 @@ const NOTES = [
   ["you want to hear our song", "You said this song makes you think of me.", "So press play."],
   ["I’m not there", "Close your eyes and listen.", "I’m right here."],
   ["it’s Christmas", "Merry Christmas, my love.", "We can’t be together today, but I’m thinking of you, and loving you very much."],
+  ["you want to read", "I might not read books as much as you do, but then we’ve still built a beautiful space that works with us.", "I love listening to you talk about your books and they’re amazing when you do.", "I love listening to you talk because you’re my favorite person in the world, I love you."],
 ];
 const $ = (id) => document.getElementById(id);
 let seen = [];
@@ -98,7 +100,7 @@ $("all").addEventListener("click", (e) => {
   const i = +env.dataset.i, [when, ...lines] = NOTES[i], flowers = i === 8;
   $("when").textContent = `Open when ${when}`;
   $("words").innerHTML = lines.map((l) => `<p>${l}</p>`).join("");
-  $("song").innerHTML = i === 9 ? `<a href="https://open.spotify.com/track/1vR0FAmbln2Qjpyg0TvG2J" target="_blank" rel="noopener">Play it on Spotify</a>` : i === 10 ? `<audio controls src="voice.mp3"></audio>` : "";
+  $("song").innerHTML = i === 9 ? `<a href="https://open.spotify.com/track/1vR0FAmbln2Qjpyg0TvG2J" target="_blank" rel="noopener">Play it on Spotify</a>` : i === 10 ? `<audio controls src="voice.mp3"></audio>` : i === 12 ? `<a href="books/">Go to your bookshelf</a>` : "";
   $("open").hidden = flowers; $("flowers").hidden = !flowers;
   $("box").showModal(); $("box").scrollTop = 0; mark(i);
   if (flowers) bloom();

@@ -48,7 +48,7 @@ header p{margin:6px 0 0;font-style:italic}
 <p id="hint">Press and hold the seal</p>
 <button id="unseal" type="button">Break the seal</button>
 <div id="all" hidden role="group" aria-label="Your envelopes"></div>
-<div id="bar"><p id="cap" hidden>For you, my princess.</p><div><a id="song" href="https://open.spotify.com/track/1vR0FAmbln2Qjpyg0TvG2J" target="_blank" rel="noopener" hidden>Play it on Spotify</a><button id="voice" type="button" hidden>Hear my voice</button><button id="shut" type="button">Close</button></div></div>
+<div id="bar"><p id="cap" hidden>For you, my princess.</p><div><a id="song" href="https://open.spotify.com/track/1vR0FAmbln2Qjpyg0TvG2J" target="_blank" rel="noopener" hidden>Play it on Spotify</a><a id="shelf" href="books/" hidden>Go to your bookshelf</a><button id="voice" type="button" hidden>Hear my voice</button><button id="shut" type="button">Close</button></div></div>
 <div id="read" role="status" style="position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 <script type="module">
 // If 3D can't run on this phone, she still gets every letter on the simple page.
@@ -69,10 +69,11 @@ const NOTES = [
   ["you want to hear our song", "You said this song makes you think of me.", "So press play."],
   ["I’m not there", "Close your eyes and listen.", "I’m right here."],
   ["it’s Christmas", "Merry Christmas, my love.", "We can’t be together today, but I’m thinking of you, and loving you very much."],
+  ["you want to read", "I might not read books as much as you do, but then we’ve still built a beautiful space that works with us.", "I love listening to you talk about your books and they’re amazing when you do.", "I love listening to you talk because you’re my favorite person in the world, I love you."],
 ];
 
 const $ = (id) => document.getElementById(id);
-const FLOWER = 8, SONG = 9, VOICE = 10, XMAS = 11;
+const FLOWER = 8, SONG = 9, VOICE = 10, XMAS = 11, BOOKS = 12;
 const WAVE = [0.13, 0.51, 0.81, 0.69, 0.11, 0.03, 0.03, 0.35, 0.1, 0.08, 0.31, 0.22, 0.59, 0.41, 0.58, 0.55, 0.27, 0.35, 0.36, 0.65, 0.21, 0.38, 0.2, 0.59, 0.51, 0.46, 0.46, 0.44, 0.38, 0.25, 0.66, 0.43, 0.38, 0.59, 0.72, 1.0, 0.53, 0.49, 0.4, 0.47, 0.41, 0.06, 0.05, 0.43, 0.56, 0.36, 0.38, 0.25, 0.36, 0.52, 0.36, 0.06, 0.41, 0.33, 0.19, 0.03];   // loudness of his recording
 const TAU = Math.PI * 2, { sin, cos, exp, sqrt, abs, max, min, PI, pow } = Math;
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -553,8 +554,8 @@ function makeEnvelope(text, first) {
   return { env, letter, foot, flap, seal, add };
 }
 const envelopes = NOTES.map(([when], i) => {
-  const e = makeEnvelope(when), slot = new THREE.Group(), high = i < 5 || i === XMAS,
-    a = (high ? (i + 1) % NOTES.length : i - 4.5) * (TAU / 6);          // Christmas faces her first
+  const e = makeEnvelope(when), slot = new THREE.Group(), high = i < 5 || i >= XMAS,
+    a = high ? (i === BOOKS ? 0 : min(i, 5) + 1) * (TAU / 7) : (i - 4.5) * (TAU / 6);          // the bookshelf card faces her first
   slot.rotation.y = a; ring.add(slot); slot.add(e.env); e.env.position.set(0, high ? 2.02 : -1.6, reach);
   e.env.traverse((o) => (o.userData.i = i));
   if (seen.includes(i)) e.flap.rotation.x = -0.4;
@@ -603,8 +604,8 @@ function write([when, ...lines]) {
   g.fillStyle = "#96525f";
   let y = lay(`Open when ${when}`, "italic 58px Newsreader,Georgia,serif", 110, 190, 70) + 105;
   g.fillStyle = "#2b1a4a";
-  const long = lines.join("").length > 75;
-  for (const line of lines) { y = lay(line, `${long ? 102 : 124}px ${hand}`, 110, y, long ? 122 : 146, true) + 42; beat += 0.35; }
+  const length = lines.join("").length, [size, step] = length > 160 ? [78, 92] : length > 75 ? [102, 122] : [124, 146];
+  for (const line of lines) { y = lay(line, `${size}px ${hand}`, 110, y, step, true) + 42; beat += 0.35; }
   if (when === NOTES[VOICE][0]) {                               // his voice, drawn as a line of ink
     g.strokeStyle = "#c4162f"; g.lineWidth = 8; g.lineCap = "round"; g.beginPath();
     WAVE.forEach((v, i) => { const x = 116 + i * 16.7, r = 4 + 62 * v; g.moveTo(x, 1185 - r); g.lineTo(x, 1185 + r); });
@@ -696,7 +697,7 @@ async function reveal(i) {
     await swing(foot, 0.6, 0);
     writing = !calm; if (calm) pen.value = 99;
   }
-  $("cap").hidden = i !== FLOWER; $("song").hidden = i !== SONG; $("voice").hidden = i !== VOICE;
+  $("cap").hidden = i !== FLOWER; $("song").hidden = i !== SONG; $("voice").hidden = i !== VOICE; $("shelf").hidden = i !== BOOKS;
   $("bar").classList.add("on"); $("shut").focus({ preventScroll: true });
   busy = false;
 }
@@ -764,7 +765,7 @@ const lift = (e) => {
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 canvas.addEventListener("pointerup", lift); canvas.addEventListener("pointercancel", lift);
 
-// The same ten envelopes as real buttons, for keyboards and screen readers.
+// The same envelopes as real buttons, for keyboards and screen readers.
 $("all").innerHTML = NOTES.map(([when], i) => `<button type="button" data-i="${i}">Open when ${when}</button>`).join("");
 $("all").addEventListener("click", (e) => e.target.dataset.i && reveal(+e.target.dataset.i));
 $("all").addEventListener("focusin", (e) => {
@@ -837,6 +838,7 @@ function loop(now) {
 }
 fit(); addEventListener("resize", fit);
 fall(0); canvas.classList.add("on"); requestAnimationFrame(loop);
+if (location.hash === "#letters") unseal();              // coming back from the bookshelf
 globalThis.stage = { tick: (d) => step(d), step: (s) => { for (let i = 0; i < s * 20; i++) step(0.05); }, pause: () => (paused = true), info: () => renderer.info.render, at: (i) => { const v = envelopes[i].env.getWorldPosition(new THREE.Vector3()), z = v.z; v.project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight, z]; } };
 </script>
 </body>

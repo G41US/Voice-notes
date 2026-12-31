@@ -35,6 +35,7 @@ background:linear-gradient(#0000 calc(100% - 26px),#d79a62 calc(100% - 26px),#b9
 .face b::after{content:"";display:block;width:28%;height:2px;margin:10% auto 0;background:#ffffffa6}
 .face small{font-size:max(10px,calc(var(--fs)*.62px));line-height:1.2}
 .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .4s}.face img.in{opacity:1}
+footer a{display:table;margin:22px auto 0;padding:0 28px;border-radius:25px;background:var(--red);color:#fff;font:18px/50px Newsreader,Georgia,serif;text-decoration:none}
 footer{padding:44px 20px 0;text-align:center;font:26px "La Belle Aurore",cursive;color:var(--paper)}
 
 /* a book in her hands */
@@ -80,7 +81,7 @@ article h3{font:400 1.7em/1.12 Gloock,Georgia,serif;margin:0 0 1em}article p{mar
 <main>
 <header><h1>Yvette’s bookshelf</h1><p>Every book you told me about. Tap one to open it.</p></header>
 <div id="room"></div>
-<footer>Marvelous</footer>
+<footer>Marvelous<a href="../#letters">Back to your letters</a></footer>
 </main>
 <dialog id="held" aria-labelledby="title"><div id="hands">
 <div id="tome"><div id="leaf"><div id="plate"><span id="owner"></span><b>Yvette</b></div><h3 id="title"></h3><p id="by"></p><p id="note"></p><div id="acts"></div></div><div id="lid"></div></div>
