@@ -91,7 +91,7 @@ article h3{font:400 1.7em/1.12 Gloock,Georgia,serif;margin:0 0 1em}article p{mar
 <article id="text"></article><div id="more"><button id="prev" type="button">Back</button><button id="next" type="button">Next chapter</button></div>
 </dialog>
 <script>
-// title, author, cover (Open Library id, ISBN starting 978, or Goodreads picture "gr/…"), and optionally {note, more, read}
+// title, author, cover (Open Library id, ISBN starting 978, Goodreads picture "gr/…", or a full address), and optionally {note, more, read}
 const SHELVES = [
   ["The one you couldn’t find", [
     ["I Who Have Never Known Men", "Jacqueline Harpman", "9781945492600", { plate: "This one is waiting for" }],
@@ -100,14 +100,17 @@ const SHELVES = [
     ["Chronicles from the Land of the Happiest People on Earth", "Wole Soyinka", 13573213],
     ["Dream Count", "Chimamanda Ngozi Adichie", "9780593802724"],
     ["Bottom Belle", "Camaa Pearl", "gr/1665855091i/61846232"], ["Adanna", "Adesuwa O’man Nwokedi", "gr/1615011850i/57323382"],
+    ["Broken", "Fatima Bala", "https://masobebooks.com/ng/wp-content/uploads/2024/05/Broken.png"], ["If These Eyes Could Talk", "Cynthia Osajibenedict", "https://m.media-amazon.com/images/P/B0F74WFT13.01._SCRM_.jpg"],
+    ["Amongst a Thousand Stars", "Rosemary Okafor", "gr/1708150608i/205495127"], ["Roommates", "Ola Tundun", "https://images.squarespace-cdn.com/content/v1/652feaaa5831915fd1470577/d352db7c-4abc-4841-b3dc-0e20f9f6d56f/roommates-bc_orig.jpeg", { more: "The Roommates series" }],
+    ["Valentine", "Kiru Taye", "https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/39/03/b4/3903b4ff-5332-056f-f190-15790113ec57/9781465785428.jpg/600x900bb.jpg", { more: "The Challenge series" }],
   ]],
   ["For the hopeless romantic", [
     ["Only for the Week", "Natasha Bishop", "gr/1725488595i/217587326"], ["Long Shot", "Kennedy Ryan", 10467291], ["12:01", "Bella Jay", "gr/1697381644i/199777698"],
     ["Hear My Heart", "Tay Mo’Nae", "gr/1744523004i/231336795"], ["Twisted Love", "Ana Huang", 12940491, { more: "The Twisted series" }], ["The Fine Print", "Lauren Asher", 14319054],
     ["Regretting You", "Colleen Hoover", 8581190], ["Things I Wanted to Say", "Monica Murphy", 15287759], ["If He Had Been with Me", "Laura Nowlin", 14339089],
-    ["To the Man I Loved Too Much", "Gabrielle G.", "9781777488208"], ["Maybe for the Summer", "Aubreé Pynn", "gr/1725387599i/218443095"], ["If These Eyes Could Talk", "Cynthia Osajibenedict"],
-    ["Almost a Thousand Stars"], ["The Roommate", "Rosie Danan", "gr/1583339454i/45023611", { more: "The Roommate series" }], ["Icebreaker", "Hannah Grace", "gr/1659045816i/61767292", { more: "The UCMH series" }],
-    ["Challenge", "", 0, { more: "The Challenge series" }], ["The Goal", "Elle Kennedy", "gr/1475180973i/32315591"], ["Broken"],
+    ["To the Man I Loved Too Much", "Gabrielle G.", "9781777488208"], ["Maybe for the Summer", "Aubreé Pynn", "gr/1725387599i/218443095"], 
+     ["Icebreaker", "Hannah Grace", "gr/1659045816i/61767292", { more: "The UCMH series" }],
+    ["Goal", "Alexandria House", "gr/1672063937i/75309794"],
   ]],
   ["Not before bed", [
     ["The Housemaid", "Freida McFadden", 15105883, { more: "The Housemaid series" }], ["Gone Girl", "Gillian Flynn", "9780307588371"], ["Elevator Pitch", "Linwood Barclay", 8785571],
@@ -126,7 +129,7 @@ const SHELVES = [
 const INKS = [["#a3324f", "#5a0f28"], ["#2f6d5c", "#143a31"], ["#c26a2b", "#7a3210"], ["#3b4f91", "#1b2450"], ["#7a4a8f", "#3a1c4a"], ["#b98a1f", "#6d4a08"]];
 const $ = (id) => document.getElementById(id), books = SHELVES.flatMap(([, list]) => list);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`);
-const art = (cover, big) => String(cover).startsWith("gr/")
+const art = (cover, big) => String(cover).startsWith("https:") ? cover : String(cover).startsWith("gr/")
   ? `https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/${cover.slice(3)}._SY${big ? 700 : 300}_.jpg`
   : `https://covers.openlibrary.org/b/${String(cover).startsWith("978") ? "isbn" : "id"}/${cover}-${big ? "L" : "M"}.jpg?default=false`;
 const pic = (src, lazy) => `<img src="${src}" alt="" ${lazy ? 'loading="lazy"' : ""} referrerpolicy="no-referrer" onload="this.classList.add('in')" onerror="this.remove()">`;
@@ -134,7 +137,7 @@ const face = (b, i, scale, big) => {
   const [title, author = "", cover] = b, [a, z] = INKS[i % INKS.length], word = Math.max(...title.split(" ").map((w) => w.length));
   const fs = Math.min(17, 118 / word, 88 / Math.sqrt(title.length)) * scale;
   // in her hands: the small picture is already loaded, so it shows at once while the sharp one arrives
-  const pics = cover ? pic(art(cover), !big) + (big ? pic(art(cover, true)) : "") : "";
+  const pics = cover ? pic(art(cover), !big) + (big && art(cover, true) !== art(cover) ? pic(art(cover, true)) : "") : "";
   return `<span class="face" style="--a:${a};--b:${z};--fs:${fs.toFixed(1)}"><b>${esc(title)}</b><small>${esc(author)}</small>${pics}</span>`;
 };
 let n = 0;
