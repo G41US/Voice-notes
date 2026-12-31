@@ -51,13 +51,17 @@ dialog::backdrop{background:#0000}
 #acts{display:grid;gap:10px;width:100%;margin-top:auto;padding-top:22px}
 #acts a,#acts button{display:block;min-height:48px;line-height:48px;border:0;border-radius:24px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:17px}
 #acts .soft{background:none;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
-#lid{position:absolute;inset:0 0 auto;height:calc(var(--w)*1.5);transform-origin:0 50%;transform-style:preserve-3d;pointer-events:none}
+#lid{position:absolute;inset:0 0 auto;height:calc(var(--w)*1.5);transform-origin:0 50%;transform-style:preserve-3d;pointer-events:none;border-radius:2px 6px 6px 2px;box-shadow:0 24px 50px #000a}
+.open #lid{transition:transform 1.1s cubic-bezier(.5,0,.2,1);box-shadow:none}
 #lid .face{backface-visibility:hidden}
-#lid .in-side{position:absolute;inset:0;background:#7a1c33;transform:rotateY(180deg);backface-visibility:hidden;border-radius:4px 2px 2px 4px}
-.lift #tome{animation:lift .55s cubic-bezier(.2,.8,.2,1) both}.lift #lid{animation:lid 1.1s .5s cubic-bezier(.5,0,.2,1) both}
+#lid .in-side{position:absolute;inset:0;background:repeating-radial-gradient(circle at 20% 30%,#8f2a43 0 7px,#7a1c33 7px 14px,#6a142b 14px 21px);transform:rotateY(180deg);backface-visibility:hidden;border-radius:4px 2px 2px 4px}
+.lift #tome{animation:lift .55s cubic-bezier(.2,.8,.2,1) both}
+#held:not(.open) #tome{cursor:pointer}#held:not(.open) #leaf{visibility:hidden}
+.open #lid{transform:rotateY(-168deg)}
+#keys{display:flex;gap:10px}
 @keyframes lift{from{transform:translateY(60px) scale(.55);opacity:0}}
-@keyframes lid{to{transform:rotateY(-168deg)}}
-#shut{border:0;min-height:50px;padding:0 34px;border-radius:25px;background:var(--red);color:#fff}
+#shut,#openit{border:0;min-height:50px;padding:0 34px;border-radius:25px;background:var(--red);color:#fff}
+#openit{background:var(--paper);color:var(--ink)}
 
 /* reading */
 #reader{background:var(--paper)}
@@ -80,14 +84,14 @@ article h3{font:400 1.7em/1.12 Gloock,Georgia,serif;margin:0 0 1em}article p{mar
 </main>
 <dialog id="held" aria-labelledby="title"><div id="hands">
 <div id="tome"><div id="leaf"><div id="plate"><span id="owner"></span><b>Yvette</b></div><h3 id="title"></h3><p id="by"></p><p id="note"></p><div id="acts"></div></div><div id="lid"></div></div>
-<button id="shut" type="button">Put it back</button>
+<div id="keys"><button id="openit" type="button">Open it</button><button id="shut" type="button">Put it back</button></div>
 </div></dialog>
 <dialog id="reader" aria-label="Nobody’s Boy">
 <div id="bar"><button id="done" type="button" aria-label="Close the book">✕</button><select id="chapter" aria-label="Chapter"></select><button id="less" type="button" aria-label="Smaller text">A−</button><button id="plus" type="button" aria-label="Bigger text">A+</button></div>
 <article id="text"></article><div id="more"><button id="prev" type="button">Back</button><button id="next" type="button">Next chapter</button></div>
 </dialog>
 <script>
-// title, author, cover (Open Library id, or ISBN starting 978), and optionally {note, more, read}
+// title, author, cover (Open Library id, ISBN starting 978, or Goodreads picture "gr/…"), and optionally {note, more, read}
 const SHELVES = [
   ["The one you couldn’t find", [
     ["I Who Have Never Known Men", "Jacqueline Harpman", "9781945492600", { plate: "This one is waiting for" }],
@@ -95,15 +99,15 @@ const SHELVES = [
   ["Close to home", [
     ["Chronicles from the Land of the Happiest People on Earth", "Wole Soyinka", 13573213],
     ["Dream Count", "Chimamanda Ngozi Adichie", "9780593802724"],
-    ["Bottom Belle", "CAMAA Pearl"], ["Adanna"],
+    ["Bottom Belle", "Camaa Pearl", "gr/1665855091i/61846232"], ["Adanna", "Adesuwa O’man Nwokedi", "gr/1615011850i/57323382"],
   ]],
   ["For the hopeless romantic", [
-    ["Only for the Week", "Natasha Bishop"], ["Long Shot", "Kennedy Ryan", 10467291], ["12:01", "Bella Jay"],
-    ["Hear My Heart", "Tay Mo’Nae"], ["Twisted Love", "Ana Huang", 12940491, { more: "The Twisted series" }], ["The Fine Print", "Lauren Asher", 14319054],
+    ["Only for the Week", "Natasha Bishop", "gr/1725488595i/217587326"], ["Long Shot", "Kennedy Ryan", 10467291], ["12:01", "Bella Jay", "gr/1697381644i/199777698"],
+    ["Hear My Heart", "Tay Mo’Nae", "gr/1744523004i/231336795"], ["Twisted Love", "Ana Huang", 12940491, { more: "The Twisted series" }], ["The Fine Print", "Lauren Asher", 14319054],
     ["Regretting You", "Colleen Hoover", 8581190], ["Things I Wanted to Say", "Monica Murphy", 15287759], ["If He Had Been with Me", "Laura Nowlin", 14339089],
-    ["To the Man I Loved Too Much", "Gabrielle G.", "9781777488208"], ["Maybe for the Summer"], ["If These Eyes Could Talk"],
-    ["Almost a Thousand Stars"], ["The Roommate", "", 0, { more: "The Roommate series" }], ["UCMH", "", 0, { more: "The UCMH series" }],
-    ["Challenge", "", 0, { more: "The Challenge series" }], ["Goal"], ["Broken"],
+    ["To the Man I Loved Too Much", "Gabrielle G.", "9781777488208"], ["Maybe for the Summer", "Aubreé Pynn", "gr/1725387599i/218443095"], ["If These Eyes Could Talk", "Cynthia Osajibenedict"],
+    ["Almost a Thousand Stars"], ["The Roommate", "Rosie Danan", "gr/1583339454i/45023611", { more: "The Roommate series" }], ["Icebreaker", "Hannah Grace", "gr/1659045816i/61767292", { more: "The UCMH series" }],
+    ["Challenge", "", 0, { more: "The Challenge series" }], ["The Goal", "Elle Kennedy", "gr/1475180973i/32315591"], ["Broken"],
   ]],
   ["Not before bed", [
     ["The Housemaid", "Freida McFadden", 15105883, { more: "The Housemaid series" }], ["Gone Girl", "Gillian Flynn", "9780307588371"], ["Elevator Pitch", "Linwood Barclay", 8785571],
@@ -113,7 +117,7 @@ const SHELVES = [
     ["Blood Like Magic", "Liselle Sambury", 10838974], ["Red Rising", "Pierce Brown", "9780345539786"], ["Dark Matter", "Blake Crouch", 7436634], ["Project Hail Mary", "Andy Weir", 11200092],
   ]],
   ["The ones that stay with you", [
-    ["The Wondrous and Tragic Life of Ivan and Ivana", "Maryse Condé", 10119246], ["Small Boat", "Vincent Delecroix"], ["Nobody’s Boy", "Hector Malot", 0, { read: true }],
+    ["The Wondrous and Tragic Life of Ivan and Ivana", "Maryse Condé", 10119246], ["Small Boat", "Vincent Delecroix", "gr/1741272009i/228394781"], ["Nobody’s Boy", "Hector Malot", "gr/1698825388i/133290511", { read: true }],
   ]],
   ["For that big brain", [
     ["Atomic Habits", "James Clear", 12539702], ["The Order of Time", "Carlo Rovelli", "9780241292525"], ["Life as No One Knows It", "Sara Imari Walker", 15121306],
@@ -122,16 +126,21 @@ const SHELVES = [
 const INKS = [["#a3324f", "#5a0f28"], ["#2f6d5c", "#143a31"], ["#c26a2b", "#7a3210"], ["#3b4f91", "#1b2450"], ["#7a4a8f", "#3a1c4a"], ["#b98a1f", "#6d4a08"]];
 const $ = (id) => document.getElementById(id), books = SHELVES.flatMap(([, list]) => list);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`);
-const face = (b, i, size, scale) => {
+const art = (cover, big) => String(cover).startsWith("gr/")
+  ? `https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/${cover.slice(3)}._SY${big ? 700 : 300}_.jpg`
+  : `https://covers.openlibrary.org/b/${String(cover).startsWith("978") ? "isbn" : "id"}/${cover}-${big ? "L" : "M"}.jpg?default=false`;
+const pic = (src, lazy) => `<img src="${src}" alt="" ${lazy ? 'loading="lazy"' : ""} referrerpolicy="no-referrer" onload="this.classList.add('in')" onerror="this.remove()">`;
+const face = (b, i, scale, big) => {
   const [title, author = "", cover] = b, [a, z] = INKS[i % INKS.length], word = Math.max(...title.split(" ").map((w) => w.length));
   const fs = Math.min(17, 118 / word, 88 / Math.sqrt(title.length)) * scale;
-  const src = cover && `https://covers.openlibrary.org/b/${String(cover).startsWith("978") ? "isbn" : "id"}/${cover}-${size}.jpg?default=false`;
-  return `<span class="face" style="--a:${a};--b:${z};--fs:${fs.toFixed(1)}"><b>${esc(title)}</b><small>${esc(author)}</small>${src ? `<img src="${src}" alt="" loading="lazy" onload="this.classList.add('in')" onerror="this.remove()">` : ""}</span>`;
+  // in her hands: the small picture is already loaded, so it shows at once while the sharp one arrives
+  const pics = cover ? pic(art(cover), !big) + (big ? pic(art(cover, true)) : "") : "";
+  return `<span class="face" style="--a:${a};--b:${z};--fs:${fs.toFixed(1)}"><b>${esc(title)}</b><small>${esc(author)}</small>${pics}</span>`;
 };
 let n = 0;
 $("room").innerHTML = SHELVES.map(([name, list]) => `<section><h2>${esc(name)}</h2><div class="shelf">${list.map((b) => {
   const i = n++;
-  return `<button type="button" class="book" data-i="${i}" aria-label="${esc(b[0] + (b[1] ? ", by " + b[1] : ""))}"><span class="vol" style="--turn:${-10 - (i * 7) % 13}deg">${face(b, i, "M", 1)}</span></button>`;
+  return `<button type="button" class="book" data-i="${i}" aria-label="${esc(b[0] + (b[1] ? ", by " + b[1] : ""))}"><span class="vol" style="--turn:${-10 - (i * 7) % 13}deg">${face(b, i, 1)}</span></button>`;
 }).join("")}</div></section>`).join("");
 
 let from;
@@ -146,11 +155,16 @@ $("room").addEventListener("click", (e) => {
   $("by").hidden = !author; $("note").hidden = !extra.note;
   $("acts").innerHTML = (extra.read ? `<button type="button" id="read">Read the whole book</button>` : `<a href="https://www.google.com/books?q=${q}" target="_blank" rel="noopener">Look inside</a>`)
     + `<a class="soft" href="https://wa.me/?text=${encodeURIComponent(`Can we talk about “${title}”?`)}" target="_blank" rel="noopener">Tell me about it</a>`;
-  $("lid").innerHTML = face(b, i, "L", 2.5) + `<span class="in-side"></span>`;
-  $("held").classList.remove("lift"); $("held").showModal(); $("held").scrollTop = 0; $("shut").focus({ preventScroll: true });
+  $("lid").innerHTML = face(b, i, 2.5, true) + `<span class="in-side"></span>`;
+  $("held").classList.remove("lift", "open"); $("openit").hidden = false; $("held").showModal(); $("held").scrollTop = 0; $("openit").focus({ preventScroll: true });
   void $("held").offsetWidth; $("held").classList.add("lift");
 });
 $("acts").addEventListener("click", (e) => e.target.id === "read" && openReader());
+const openBook = () => {
+  if ($("held").classList.contains("open")) return;
+  $("held").classList.add("open"); $("openit").hidden = true; $("acts").firstElementChild.focus({ preventScroll: true });
+};
+$("openit").addEventListener("click", openBook); $("tome").addEventListener("click", openBook);
 $("shut").addEventListener("click", () => $("held").close());
 $("held").addEventListener("click", (e) => e.target.id === "hands" && $("held").close());
 
